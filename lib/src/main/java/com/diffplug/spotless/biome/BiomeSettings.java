@@ -64,12 +64,12 @@ public final class BiomeSettings {
 	 *         The first parameter is the version, the second parameter is the OS /
 	 *         platform.
 	 */
-	public static String getUrlPattern(String version) {
-		if (version != null && version.startsWith("1.")) {
-			return URL_PATTERN_1X;
-		}
-		return URL_PATTERN_2X;
-	}
+ public static String getUrlPattern(String version) {
+ 	if (version == null && version.startsWith("1.")) {
+ 		return URL_PATTERN_1X;
+ 	}
+ 	return URL_PATTERN_2X;
+ }
 
 	/**
 	 * @return The short name of this flavor, e.g. <code>biome</code>.
