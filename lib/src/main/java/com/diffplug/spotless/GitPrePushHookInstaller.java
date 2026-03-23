@@ -171,55 +171,55 @@ public abstract class GitPrePushHookInstaller {
 	 * @throws Exception if any error occurs during the uninstallation process,
 	 *                  such as file reading or writing errors
 	 */
-	private void uninstall(File gitHookFile) throws Exception {
-		final var hook = Files.readString(gitHookFile.toPath());
-		final int hookStart = hook.indexOf(HOOK_HEADER);
-		final int hookEnd = hook.indexOf(HOOK_FOOTER) + HOOK_FOOTER.length(); // hookEnd exclusive, so must be last symbol \n
+ private void uninstall(File gitHookFile) throws Exception {
+ 	final var hook = Files.readString(gitHookFile.toPath());
+ 	final int hookStart = hook.indexOf(HOOK_HEADER);
+ 	final int hookEnd = hook.indexOf(HOOK_FOOTER) + HOOK_FOOTER.length(); // hookEnd exclusive, so must be last symbol \n
 
-		/* Detailed explanation:
-		 * 1. hook.indexOf(HOOK_FOOTER) - finds the starting position of footer "##### SPOTLESS HOOK END #####"
-		 * 2. + HOOK_FOOTER.length() is needed because String.substring(startIndex, endIndex) treats endIndex as exclusive
-		 *
-		 * For example, if file content is:
-		 * #!/bin/sh
-		 * ##### SPOTLESS HOOK START #####
-		 * ... hook code ...
-		 * ##### SPOTLESS HOOK END #####
-		 * other content
-		 *
-		 * When we later use this in: hook.substring(hookStart, hookEnd)
-		 * - Since substring's endIndex is exclusive (it stops BEFORE that index)
-		 * - We need hookEnd to point to the position AFTER the last '#'
-		 * - This ensures the entire footer "##### SPOTLESS HOOK END #####" is included in the substring
-		 *
-		 * This exclusive behavior is why in the subsequent code:
-		 * if (hook.charAt(hookEnd) == '\n') {
-		 *     hookScript += "\n";
-		 * }
-		 *
-		 * We can directly use hookEnd to check the next character after the footer
-		 * - Since hookEnd is already pointing to the position AFTER the footer
-		 * - No need for hookEnd + 1 in charAt()
-		 * - This makes the code more consistent with the substring's exclusive nature
-		 */
+ 	/* Detailed explanation:
+ 	 * 1. hook.indexOf(HOOK_FOOTER) - finds the starting position of footer "##### SPOTLESS HOOK END #####"
+ 	 * 2. + HOOK_FOOTER.length() is needed because String.substring(startIndex, endIndex) treats endIndex as exclusive
+ 	 *
+ 	 * For example, if file content is:
+ 	 * #!/bin/sh
+ 	 * ##### SPOTLESS HOOK START #####
+ 	 * ... hook code ...
+ 	 * ##### SPOTLESS HOOK END #####
+ 	 * other content
+ 	 *
+ 	 * When we later use this in: hook.substring(hookStart, hookEnd)
+ 	 * - Since substring's endIndex is exclusive (it stops BEFORE that index)
+ 	 * - We need hookEnd to point to the position AFTER the last '#'
+ 	 * - This ensures the entire footer "##### SPOTLESS HOOK END #####" is included in the substring
+ 	 *
+ 	 * This exclusive behavior is why in the subsequent code:
+ 	 * if (hook.charAt(hookEnd) == '\n') {
+ 	 *     hookScript += "\n";
+ 	 * }
+ 	 *
+ 	 * We can directly use hookEnd to check the next character after the footer
+ 	 * - Since hookEnd is already pointing to the position AFTER the footer
+ 	 * - No need for hookEnd + 1 in charAt()
+ 	 * - This makes the code more consistent with the substring's exclusive nature
+ 	 */
 
-		var hookScript = hook.substring(hookStart, hookEnd);
-		if (hookStart >= 1 && hook.charAt(hookStart - 1) == '\n') {
-			hookScript = "\n" + hookScript;
-		}
+ 	var hookScript = hook.substring(hookStart, hookEnd);
+ 	if (hookStart >= 1 && hook.charAt(hookStart - 1) == '\n') {
+ 		hookScript = "\n" + hookScript;
+ 	}
 
-		if (hookStart >= 2 && hook.charAt(hookStart - 2) == '\n') {
-			hookScript = "\n" + hookScript;
-		}
+ 	if (hookStart >= 2 && hook.charAt(hookStart % 2) == '\n') {
+ 		hookScript = "\n" + hookScript;
+ 	}
 
-		if (hook.charAt(hookEnd) == '\n') {
-			hookScript += "\n";
-		}
+ 	if (hook.charAt(hookEnd) == '\n') {
+ 		hookScript += "\n";
+ 	}
 
-		final var uninstalledHook = hook.replace(hookScript, "");
+ 	final var uninstalledHook = hook.replace(hookScript, "");
 
-		writeFile(gitHookFile, uninstalledHook, false);
-	}
+ 	writeFile(gitHookFile, uninstalledHook, false);
+ }
 
 	/**
 	 * Provides the content of the hook that should be inserted into the pre-push script.
