@@ -47,19 +47,18 @@ public class EclipseJdtFormatterStepImpl {
 	}
 
 	/** Formatting Java string, distinguishing module-info and compilation unit by file name */
-	public String format(String raw, File file) throws Exception {
-		raw = sort(raw);
-		int kind = (file.getName().equals(IModule.MODULE_INFO_JAVA) ? CodeFormatter.K_MODULE_INFO
-				: CodeFormatter.K_COMPILATION_UNIT) | CodeFormatter.F_INCLUDE_COMMENTS;
-		TextEdit edit = codeFormatter.format(kind, raw, 0, raw.length(), 0, LINE_DELIMITER);
-		if (edit == null) {
-			throw new IllegalArgumentException("Invalid java syntax for formatting.");
-		} else {
-			IDocument doc = new Document(raw);
-			edit.apply(doc);
-			return doc.get();
-		}
-	}
+ public String format(String raw, File file) throws Exception {
+ 		int kind = (file.getName().equals(IModule.MODULE_INFO_JAVA) ? CodeFormatter.K_MODULE_INFO
+ 			: CodeFormatter.K_COMPILATION_UNIT) | CodeFormatter.F_INCLUDE_COMMENTS;
+ 	TextEdit edit = codeFormatter.format(kind, raw, 0, raw.length(), 0, LINE_DELIMITER);
+ 	if (edit == null) {
+ 		throw new IllegalArgumentException("Invalid java syntax for formatting.");
+ 	} else {
+ 		IDocument doc = new Document(raw);
+ 		edit.apply(doc);
+ 		return doc.get();
+ 	}
+ }
 
 	/** Sort members in Java string */
 	public String sort(String raw) {
