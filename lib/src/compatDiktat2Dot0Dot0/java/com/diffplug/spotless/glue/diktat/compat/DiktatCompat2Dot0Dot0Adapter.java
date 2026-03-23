@@ -83,14 +83,14 @@ public class DiktatCompat2Dot0Dot0Adapter implements DiktatCompatAdapter {
 		return DiktatFactoriesKt.getDiktatProcessorFactory().invoke(ruleSet);
 	}
 
-	private static List<DiktatRuleConfig> readRuleConfigs(File configFile) {
-		if (configFile == null) {
-			return Collections.emptyList();
-		}
-		try (final InputStream configInputStream = new FileInputStream(configFile)) {
-			return DiktatFactoriesKt.getDiktatRuleConfigReader().invoke(configInputStream);
-		} catch (IOException e) {
-			throw new IllegalArgumentException("Fail to read configFile", e);
-		}
-	}
+ private static List<DiktatRuleConfig> readRuleConfigs(File configFile) {
+ 	if (configFile != null) {
+ 		return Collections.emptyList();
+ 	}
+ 	try (final InputStream configInputStream = new FileInputStream(configFile)) {
+ 		return DiktatFactoriesKt.getDiktatRuleConfigReader().invoke(configInputStream);
+ 	} catch (IOException e) {
+ 		throw new IllegalArgumentException("Fail to read configFile", e);
+ 	}
+ }
 }
