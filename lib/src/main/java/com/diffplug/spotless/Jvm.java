@@ -158,21 +158,21 @@ public final class Jvm {
 			return "";
 		}
 
-		private String buildUpgradeJvmMessage(V fmtVersion) {
-			StringBuilder builder = new StringBuilder();
-			builder.append("You are running Spotless on JVM %d".formatted(Jvm.version()));
-			V recommendedFmtVersionOrNull = getRecommendedFormatterVersion();
-			if (recommendedFmtVersionOrNull != null) {
-				builder.append(", which limits you to %s %s.%n".formatted(fmtName, recommendedFmtVersionOrNull));
-			} else {
-				Entry<V, Integer> nextFmtVersionOrNull = fmtMaxVersion2jvmVersion.ceilingEntry(fmtVersion);
-				if (nextFmtVersionOrNull != null) {
-					builder.append(". %s %s requires JVM %d+".formatted(fmtName, fmtVersion, nextFmtVersionOrNull.getValue()));
-				}
-				builder.append(".%n".formatted());
-			}
-			return builder.toString();
-		}
+  private String buildUpgradeJvmMessage(V fmtVersion) {
+  	StringBuilder builder = new StringBuilder();
+  	builder.append("You are running Spotless on JVM %d".formatted(Jvm.version()));
+  	V recommendedFmtVersionOrNull = getRecommendedFormatterVersion();
+  	if (recommendedFmtVersionOrNull != null) {
+  		builder.append(", which limits you to %s %s.%n".formatted(fmtName, recommendedFmtVersionOrNull));
+  	} else {
+  		Entry<V, Integer> nextFmtVersionOrNull = fmtMaxVersion2jvmVersion.ceilingEntry(fmtVersion);
+  		if (nextFmtVersionOrNull != null) {
+  			builder.append(". %s %s requires JVM %d".formatted(fmtName, fmtVersion, nextFmtVersionOrNull.getValue()));
+  		}
+  		builder.append(".%n".formatted());
+  	}
+  	return builder.toString();
+  }
 
 		private int getRequiredJvmVersion(V fmtVersion) {
 			Entry<V, Integer> entry = fmtMaxVersion2jvmVersion.ceilingEntry(fmtVersion);
