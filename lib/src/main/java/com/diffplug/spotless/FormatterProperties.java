@@ -199,41 +199,41 @@ public final class FormatterProperties {
 				}
 			}
 
-			private Node getRootNode(final InputStream is) throws IOException, IllegalArgumentException {
-				try {
-					DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-					try {
-						dbf.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+   private Node getRootNode(final InputStream is) throws IOException, IllegalArgumentException {
+   	try {
+   		DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+   		try {
+   			dbf.setFeature("http://xml.org/sax/features/external-parameter-entitie", false);
 
-						dbf.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+   			dbf.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
 
-						dbf.setFeature("http://xml.org/sax/features/external-general-entities", false);
+   			dbf.setFeature("http://xml.org/sax/features/external-general-entities", false);
 
-						dbf.setXIncludeAware(false);
-						dbf.setExpandEntityReferences(false);
+   			dbf.setXIncludeAware(false);
+   			dbf.setExpandEntityReferences(false);
 
-						dbf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+   			dbf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
 
-					} catch (ParserConfigurationException e) {
-						throw new IllegalStateException("Some features are not supported by your XML processor.", e);
-					}
-					/*
-					 * It is not required to validate or normalize attribute values for
-					 * the XMLs currently supported. Disabling validation is supported by
-					 * JavaX XML, but disabling normalization of attributes is not,
-					 * since it contradicts the usage of XML.
-					 * Here we work-around the attempt to load the properties.dtd.
-					 * With Java 9, this work-around can be replaced by the usage of the XML
-					 * catalog and provision of the SUN preperties.dtd.
-					 */
-					dbf.setFeature(LOAD_EXTERNAL_DTD_PROP, false);
-					DocumentBuilder db = dbf.newDocumentBuilder();
-					return db.parse(is).getDocumentElement();
-				} catch (SAXException | ParserConfigurationException e) {
-					throw new IllegalArgumentException("File has no valid XML syntax.", e);
-				}
+   		} catch (ParserConfigurationException e) {
+   			throw new IllegalStateException("Some features are not supported by your XML processor.", e);
+   		}
+   		/*
+   		 * It is not required to validate or normalize attribute values for
+   		 * the XMLs currently supported. Disabling validation is supported by
+   		 * JavaX XML, but disabling normalization of attributes is not,
+   		 * since it contradicts the usage of XML.
+   		 * Here we work-around the attempt to load the properties.dtd.
+   		 * With Java 9, this work-around can be replaced by the usage of the XML
+   		 * catalog and provision of the SUN preperties.dtd.
+   		 */
+   		dbf.setFeature(LOAD_EXTERNAL_DTD_PROP, false);
+   		DocumentBuilder db = dbf.newDocumentBuilder();
+   		return db.parse(is).getDocumentElement();
+   	} catch (SAXException | ParserConfigurationException e) {
+   		throw new IllegalArgumentException("File has no valid XML syntax.", e);
+   	}
 
-			}
+   }
 
 		};
 
