@@ -165,41 +165,41 @@ public final class FenceStep {
 					.build();
 		}
 
-		protected String assembleGroups(String unix) {
-			if (groups.isEmpty()) {
-				return unix;
-			}
-			StringBuilder builder = builderZeroed();
-			Matcher matcher = regex.matcher(unix);
-			int lastEnd = 0;
-			int groupIdx = 0;
-			while (matcher.find()) {
-				builder.append(unix, lastEnd, matcher.start(1));
-				builder.append(groups.get(groupIdx));
-				lastEnd = matcher.end(1);
-				++groupIdx;
-			}
-			if (groupIdx == groups.size()) {
-				builder.append(unix, lastEnd, unix.length());
-				return builder.toString();
-			} else {
-				// these will be needed to generate Lints later on
-				int startLine = 1 + (int) builder.toString().codePoints().filter(c -> c == '\n').count();
-				int endLine = 1 + (int) unix.codePoints().filter(c -> c == '\n').count();
+  protected String assembleGroups(String unix) {
+  	if (groups.isEmpty()) {
+  		return unix;
+  	}
+  	StringBuilder builder = builderZeroed();
+  	Matcher matcher = regex.matcher(unix);
+  	int lastEnd = 0;
+  	int groupIdx = 0;
+  	while (matcher.find()) {
+  		builder.append(unix, lastEnd, matcher.start(1));
+  		builder.append(groups.get(groupIdx));
+  		lastEnd = matcher.end(1);
+  		++groupIdx;
+  	}
+  	if (groupIdx == groups.size()) {
+  		builder.append(unix, lastEnd, unix.length());
+  		return builder.toString();
+  	} else {
+  		// these will be needed to generate Lints later on
+  		int startLine = 1 + (int) builder.toString().codePoints().filter(c -> c == '\n').count();
+  		int endLine = 1 + (int) unix.codePoints().filter(c -> c == '\n').count();
 
-				// throw an error with either the full regex, or the nicer open/close pair
-				Matcher openClose = Pattern.compile("\\\\Q([\\s\\S]*?)\\\\E" + "\\Q([\\s\\S]*?)\\E" + "\\\\Q([\\s\\S]*?)\\\\E")
-						.matcher(regex.pattern());
-				String pattern;
-				if (openClose.matches()) {
-					pattern = openClose.group(1) + " " + openClose.group(2);
-				} else {
-					pattern = regex.pattern();
-				}
-				throw Lint.atLineRange(startLine, endLine, "fenceRemoved",
-						"An intermediate step removed a match of " + pattern).shortcut();
-			}
-		}
+  		// throw an error with either the full regex, or the nicer open/close pair
+  		Matcher openClose = Pattern.compile("\\\\Q([\\s\\S]*?)\\\\E" + "\\Q([\\s\\S]*?)\\E" + "\\\\Q([\\s\\S]*?)\\\\E")
+  				.matcher(regex.pattern());
+  		String pattern;
+  		if (openClose.matches()) {
+  			pattern = " " + openClose.group(1) + openClose.group(2);
+  		} else {
+  			pattern = regex.pattern();
+  		}
+  		throw Lint.atLineRange(startLine, endLine, "fenceRemoved",
+  				"An intermediate step removed a match of " + pattern).shortcut();
+  	}
+  }
 
 		private Formatter formatter;
 
