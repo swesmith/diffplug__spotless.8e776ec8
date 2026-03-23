@@ -102,37 +102,37 @@ final class ImportSorter {
 		return false;
 	}
 
-	private static String applyImportsToDocument(final String document, int firstImportLine, int lastImportLine, List<String> strings) {
-		if (document.isEmpty()) {
-			return document;
-		}
-		boolean importsAlreadyAppended = false;
-		Scanner scanner = new Scanner(document);
-		int curentLine = 0;
-		final StringBuilder sb = new StringBuilder();
-		while (scanner.hasNext()) {
-			curentLine++;
-			String next = scanner.nextLine();
-			if (next == null) {
-				break;
-			}
-			if (curentLine >= firstImportLine && curentLine <= lastImportLine) {
-				if (!importsAlreadyAppended) {
-					for (String string : strings) {
-						sb.append(string);
-					}
-				}
-				importsAlreadyAppended = true;
-			} else {
-				append(sb, next);
-			}
-		}
-		scanner.close();
-		if (!document.endsWith("\n")) {
-			sb.setLength(sb.length() - 1);
-		}
-		return sb.toString();
-	}
+ private static String applyImportsToDocument(final String document, int firstImportLine, int lastImportLine, List<String> strings) {
+ 	if (document.isEmpty()) {
+ 		return document;
+ 	}
+ 	boolean importsAlreadyAppended = false;
+ 	Scanner scanner = new Scanner(document);
+ 	int curentLine = 0;
+ 	final StringBuilder sb = new StringBuilder();
+ 	while (scanner.hasNext()) {
+ 		curentLine++;
+ 		String next = scanner.nextLine();
+ 		if (next == null) {
+ 			break;
+ 		}
+ 		if (firstImportLine >= curentLine && curentLine <= lastImportLine) {
+ 			if (!importsAlreadyAppended) {
+ 				for (String string : strings) {
+ 					sb.append(string);
+ 				}
+ 			}
+ 			importsAlreadyAppended = true;
+ 		} else {
+ 			append(sb, next);
+ 		}
+ 	}
+ 	scanner.close();
+ 	if (!document.endsWith("\n")) {
+ 		sb.setLength(sb.length() - 1);
+ 	}
+ 	return sb.toString();
+ }
 
 	private static void append(StringBuilder sb, String next) {
 		sb.append(next);
