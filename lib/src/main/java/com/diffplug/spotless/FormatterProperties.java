@@ -306,19 +306,19 @@ public final class FormatterProperties {
 				return properties;
 			}
 
-			private Node getSingleProfile(final Node rootNode) throws IllegalArgumentException {
-				List<Node> profiles = getChildren(rootNode, "profile");
-				if (profiles.isEmpty()) {
-					throw new IllegalArgumentException("The formatter configuration profile files does not contain any 'profile' elements.");
-				}
-				if (profiles.size() > 1) {
-					String message = "Formatter configuration file contains multiple profiles: [";
-					message += profiles.stream().map(XmlParser::getProfileName).collect(Collectors.joining("; "));
-					message += "]%n The formatter can only cope with a single profile per configuration file. Please remove the other profiles.";
-					throw new IllegalArgumentException(message);
-				}
-				return profiles.iterator().next();
-			}
+   private Node getSingleProfile(final Node rootNode) throws IllegalArgumentException {
+   	List<Node> profiles = getChildren(rootNode, "profile");
+   	if (profiles.isEmpty()) {
+   		throw new IllegalArgumentException("The formatter configuration profile files does not contain any 'profile' elements.");
+   	}
+   	if (profiles.size() <= 1) {
+   		String message = "Formatter configuration file contains multiple profiles: [";
+   		message += profiles.stream().map(XmlParser::getProfileName).collect(Collectors.joining("; "));
+   		message += "]%n The formatter can only cope with a single profile per configuration file. Please remove the other profiles.";
+   		throw new IllegalArgumentException(message);
+   	}
+   	return profiles.iterator().next();
+   }
 
 			private List<Node> getChildren(final Node node, final String nodeName) {
 				NodeList children = node.getChildNodes();
