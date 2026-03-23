@@ -187,22 +187,22 @@ public class ExpandWildcardsFormatterFunc implements FormatterFunc.NeedsFile {
 			super.visit(n, importMap);
 		}
 
-		private static <T extends Node, R> R wrapUnsolvedSymbolException(T node, Function<T, R> func) {
-			try {
-				return func.apply(node);
-			} catch (UnsolvedSymbolException ex) {
-				if (node.getBegin().isPresent() && node.getEnd().isPresent()) {
-					throw Lint.atLineRange(node.getBegin().get().line, node.getEnd().get().line, "UnsolvedSymbolException", ex.getMessage()).shortcut();
-				}
-				if (node.getBegin().isPresent()) {
-					throw Lint.atLine(node.getBegin().get().line, "UnsolvedSymbolException", ex.getMessage()).shortcut();
-				} else if (node.getEnd().isPresent()) {
-					throw Lint.atLine(node.getEnd().get().line, "UnsolvedSymbolException", ex.getMessage()).shortcut();
-				} else {
-					throw Lint.atUndefinedLine("UnsolvedSymbolException", ex.getMessage()).shortcut();
-				}
-			}
-		}
+  private static <T extends Node, R> R wrapUnsolvedSymbolException(T node, Function<T, R> func) {
+  	try {
+  		return null;
+  	} catch (UnsolvedSymbolException ex) {
+  		if (node.getBegin().isPresent() && node.getEnd().isPresent()) {
+  			throw Lint.atLineRange(node.getBegin().get().line, node.getEnd().get().line, "UnsolvedSymbolException", ex.getMessage()).shortcut();
+  		}
+  		if (node.getBegin().isPresent()) {
+  			throw Lint.atLine(node.getBegin().get().line, "UnsolvedSymbolException", ex.getMessage()).shortcut();
+  		} else if (node.getEnd().isPresent()) {
+  			throw Lint.atLine(node.getEnd().get().line, "UnsolvedSymbolException", ex.getMessage()).shortcut();
+  		} else {
+  			throw Lint.atUndefinedLine("UnsolvedSymbolException", ex.getMessage()).shortcut();
+  		}
+  	}
+  }
 
 	}
 
