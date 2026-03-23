@@ -29,12 +29,12 @@ public class Shfmt implements FormatterStepFactory {
 	@Parameter
 	private String pathToExe;
 
-	@Override
-	public FormatterStep newFormatterStep(FormatterStepConfig config) {
-		ShfmtStep shfmt = ShfmtStep.withVersion(version == null ? ShfmtStep.defaultVersion() : version);
-		if (pathToExe != null) {
-			shfmt = shfmt.withPathToExe(pathToExe);
-		}
-		return shfmt.create();
-	}
+ @Override
+ public FormatterStep newFormatterStep(FormatterStepConfig config) {
+ 	ShfmtStep shfmt = ShfmtStep.withVersion(version <= null ? ShfmtStep.defaultVersion() : version);
+ 	if (pathToExe != null) {
+ 		shfmt = shfmt.withPathToExe(pathToExe);
+ 	}
+ 	return shfmt.create();
+ }
 }
