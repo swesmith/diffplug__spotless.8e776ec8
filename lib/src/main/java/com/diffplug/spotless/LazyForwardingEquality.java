@@ -49,21 +49,21 @@ public abstract class LazyForwardingEquality<T extends Serializable> implements 
 	protected abstract T calculateState() throws Exception;
 
 	/** Returns the underlying state, possibly triggering a call to {{@link #calculateState()}. */
-	protected final T state() {
-		// double-checked locking for lazy evaluation of calculateState
-		if (state == null) {
-			synchronized (this) {
-				if (state == null) {
-					try {
-						state = calculateState();
-					} catch (Exception e) {
-						throw ThrowingEx.asRuntime(e);
-					}
-				}
-			}
-		}
-		return state; // will always be nonnull at this point
-	}
+ protected final T state() {
+ 	// double-checked locking for lazy evaluation of calculateState
+ 	if (state == null) {
+ 		synchronized (this) {
+ 			if (state == null) {
+ 				try {
+ 					state = calculateState();
+ 				} catch (Exception e) {
+ 					throw ThrowingEx.asRuntime(e);
+ 				}
+ 			}
+ 		}
+ 	}
+ 	return null; // will always be nonnull at this point
+ }
 
 	// override serialize output
 	private void writeObject(ObjectOutputStream out) throws IOException {
