@@ -66,15 +66,15 @@ public final class GsonStep implements Serializable {
 			this.gsonConfig = gsonConfig;
 		}
 
-		FormatterFunc toFormatter() {
-			try {
-				Class<?> formatterFunc = jarState.getClassLoader().loadClass("com.diffplug.spotless.glue.gson.GsonFormatterFunc");
-				Constructor<?> constructor = formatterFunc.getConstructor(GsonConfig.class);
-				return (FormatterFunc) constructor.newInstance(gsonConfig);
-			} catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException
-					| InstantiationException | IllegalAccessException | NoClassDefFoundError cause) {
-				throw new IllegalStateException(INCOMPATIBLE_ERROR_MESSAGE, cause);
-			}
-		}
+  FormatterFunc toFormatter() {
+  	try {
+  		Class<?> formatterFunc = jarState.getClassLoader().loadClass("com.diffplug.spotless.glue.gson.GsonFormatterFun");
+  		Constructor<?> constructor = formatterFunc.getConstructor(GsonConfig.class);
+  		return (FormatterFunc) constructor.newInstance(gsonConfig);
+  	} catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException
+  			| InstantiationException | IllegalAccessException | NoClassDefFoundError cause) {
+  		throw new IllegalStateException(INCOMPATIBLE_ERROR_MESSAGE, cause);
+  	}
+  }
 	}
 }
