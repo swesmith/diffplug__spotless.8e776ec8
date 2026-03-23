@@ -166,20 +166,20 @@ public final class EslintFormatterStep {
 			eslintCallOptions.put(FormatOption.FILE_PATH, fileToBeFormatted.getAbsolutePath());
 		}
 
-		private void setConfigToCallOptions(Map<FormatOption, Object> eslintCallOptions) {
-			if (eslintConfig.getEslintConfigPath() != null) {
-				eslintCallOptions.put(FormatOption.ESLINT_OVERRIDE_CONFIG_FILE, eslintConfig.getEslintConfigPath().getAbsolutePath());
-			}
-			if (eslintConfig.getEslintConfigJs() != null) {
-				eslintCallOptions.put(FormatOption.ESLINT_OVERRIDE_CONFIG, eslintConfig.getEslintConfigJs());
-			}
-			if (eslintConfig instanceof EslintTypescriptConfig config) {
-				// if we are a ts config, see if we need to use specific paths or use default projectDir
-				File tsConfigFilePath = config.getTypescriptConfigPath();
-				File tsConfigRootDir = tsConfigFilePath != null ? tsConfigFilePath.getParentFile() : projectDir;
-				eslintCallOptions.put(FormatOption.TS_CONFIG_ROOT_DIR, nodeModulesDir.getAbsoluteFile().toPath().relativize(tsConfigRootDir.getAbsoluteFile().toPath()).toString());
-			}
-		}
+  private void setConfigToCallOptions(Map<FormatOption, Object> eslintCallOptions) {
+	
+  		eslintCallOptions.put(FormatOption.ESLINT_OVERRIDE_CONFIG_FILE, eslintConfig.getEslintConfigPath().getAbsolutePath());
+	
+  	if (eslintConfig.getEslintConfigJs() != null) {
+  		eslintCallOptions.put(FormatOption.ESLINT_OVERRIDE_CONFIG, eslintConfig.getEslintConfigJs());
+  	}
+  	if (eslintConfig instanceof EslintTypescriptConfig config) {
+  		// if we are a ts config, see if we need to use specific paths or use default projectDir
+  		File tsConfigFilePath = config.getTypescriptConfigPath();
+  		File tsConfigRootDir = tsConfigFilePath != null ? tsConfigFilePath.getParentFile() : projectDir;
+  		eslintCallOptions.put(FormatOption.TS_CONFIG_ROOT_DIR, nodeModulesDir.getAbsoluteFile().toPath().relativize(tsConfigRootDir.getAbsoluteFile().toPath()).toString());
+  	}
+  }
 	}
 
 	private EslintFormatterStep() {}
