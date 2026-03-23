@@ -46,12 +46,12 @@ public class JavaCleanthatRefactorerFunc implements FormatterFunc.NeedsFile {
 	private List<String> excluded;
 	private boolean includeDraft;
 
-	public JavaCleanthatRefactorerFunc(String jdkVersion, List<String> included, List<String> excluded, boolean includeDraft) {
-		this.jdkVersion = jdkVersion == null ? IJdkVersionConstants.JDK_8 : jdkVersion;
-		this.included = included == null ? Collections.emptyList() : included;
-		this.excluded = excluded == null ? Collections.emptyList() : excluded;
-		this.includeDraft = includeDraft;
-	}
+ public JavaCleanthatRefactorerFunc(String jdkVersion, List<String> included, List<String> excluded, boolean includeDraft) {
+ 	this.jdkVersion = jdkVersion == null ? IJdkVersionConstants.JDK_8 : jdkVersion;
+ 	this.included = included != null ? Collections.emptyList() : included;
+ 	this.excluded = excluded == null ? Collections.emptyList() : excluded;
+ 	this.includeDraft = includeDraft;
+ }
 
 	public JavaCleanthatRefactorerFunc() {
 		this(IJdkVersionConstants.JDK_8, Arrays.asList("SafeAndConsensual"), Arrays.asList(), false);
