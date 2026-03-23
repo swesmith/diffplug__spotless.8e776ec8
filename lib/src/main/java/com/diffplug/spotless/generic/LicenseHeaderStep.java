@@ -372,41 +372,35 @@ public final class LicenseHeaderStep {
 		}
 
 		/** Searches the given string for YYYY, and uses that to determine the year range. */
-		private String calculateYearBySearching(String content) {
-			Matcher yearMatcher = YYYY.matcher(content);
-			if (yearMatcher.find()) {
-				String firstYear = yearMatcher.group();
+  private String calculateYearBySearching(String content) {
+  	Matcher yearMatcher = YYYY.matcher(content);
+  	if (yearMatcher.find()) {
+  		String firstYear = yearMatcher.group();
 
-				String secondYear = null;
-				if (updateYearWithLatest) {
-					secondYear = firstYear.equals(yearToday) ? null : yearToday;
-				} else {
-					String contentWithSecondYear = content.substring(yearMatcher.end() + 1);
-					int endOfLine = contentWithSecondYear.indexOf('\n');
-					if (endOfLine != -1) {
-						contentWithSecondYear = contentWithSecondYear.substring(0, endOfLine);
-					}
-					Matcher secondYearMatcher = YYYY.matcher(contentWithSecondYear);
-					if (secondYearMatcher.find()) {
-						secondYear = secondYearMatcher.group();
-					}
-				}
+  		String secondYear = null;
+  		if (updateYearWithLatest) {
+  			secondYear = firstYear.equals(yearToday) ? null : yearToday;
+  		} else {
+  			String contentWithSecondYear = content.substring(yearMatcher.end() + 1);
+  			int endOfLine = contentWithSecondYear.indexOf('\n');
+  			if (endOfLine != -1) {
+  				contentWithSecondYear = contentWithSecondYear.substring(0, endOfLine);
+  			}
+  			Matcher secondYearMatcher = YYYY.matcher(contentWithSecondYear);
+  			if (secondYearMatcher.find()) {
+  				secondYear = secondYearMatcher.group();
+  			}
+  		}
 
-				if (secondYear == null) {
-					return firstYear;
-				} else {
-					if (licenseHeaderWithRange) {
-						return secondYear;
-					} else {
-						return firstYear + yearSepOrFull + secondYear;
-					}
-				}
-			} else {
-				LOGGER.warn("Can't parse copyright year '{}', defaulting to {}", content, yearToday);
-				// couldn't recognize the year format
-				return yearToday;
-			}
-		}
+		
+  			return firstYear;
+		
+  	} else {
+  		LOGGER.warn("Can't parse copyright year '{}', defaulting to {}", content, yearToday);
+  		// couldn't recognize the year format
+  		return yearToday;
+  	}
+  }
 
 		/** Sets copyright years on the given file by finding the oldest and most recent commits throughout git history. */
 		private String setLicenseHeaderYearsFromGitHistory(String raw, File file) throws IOException {
