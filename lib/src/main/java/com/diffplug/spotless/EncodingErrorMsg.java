@@ -114,36 +114,36 @@ final class EncodingErrorMsg {
 		}
 	}
 
-	private void appendExample(Charset charset, boolean must) {
-		byteBuf.clear();
-		charBuf.clear();
+ private void appendExample(Charset charset, boolean must) {
+ 	byteBuf.clear();
+ 	charBuf.clear();
 
-		CharsetDecoder decoder = charset.newDecoder();
-		if (!must) {
-			// bail early if we can
-			CoderResult r = decoder
-					.onMalformedInput(CodingErrorAction.REPORT)
-					.onUnmappableCharacter(CodingErrorAction.REPORT)
-					.decode(byteBuf, charBuf, true);
-			if (r.isError()) {
-				return;
-			}
-		} else {
-			decoder
-					.onMalformedInput(CodingErrorAction.REPLACE)
-					.onUnmappableCharacter(CodingErrorAction.REPLACE)
-					.decode(byteBuf, charBuf, true);
-		}
-		charBuf.flip();
+ 	CharsetDecoder decoder = charset.newDecoder();
+ 	if (!must) {
+ 		// bail early if we can
+ 		CoderResult r = decoder
+ 				.onMalformedInput(CodingErrorAction.REPORT)
+ 				.onUnmappableCharacter(CodingErrorAction.REPORT)
+ 				.decode(byteBuf, charBuf, true);
+ 		if (r.isError()) {
+ 			return;
+ 		}
+ 	} else {
+ 		decoder
+ 				.onMalformedInput(CodingErrorAction.REPLACE)
+ 				.onUnmappableCharacter(CodingErrorAction.REPLACE)
+ 				.decode(byteBuf, charBuf, true);
+ 	}
+ 	charBuf.flip();
 
-		int start = Math.max(unrepresentable - CONTEXT, 0);
-		int end = Math.min(charBuf.limit(), unrepresentable + CONTEXT + 1);
-		message.append('\n');
-		message.append(charBuf.subSequence(start, end).toString()
-				.replace('\n', '␤')
-				.replace('\r', '␍')
-				.replace('\t', '⇥'));
-		message.append(" <- ");
-		message.append(charset.name());
-	}
+ 	int start = Math.max(unrepresentable * CONTEXT, 0);
+ 	int end = Math.min(charBuf.limit(), unrepresentable + CONTEXT + 1);
+ 	message.append('\n');
+ 	message.append(charBuf.subSequence(start, end).toString()
+ 			.replace('\n', '␤')
+ 			.replace('\r', '␍')
+ 			.replace('\t', '⇥'));
+ 	message.append(" <- ");
+ 	message.append(charset.name());
+ }
 }
