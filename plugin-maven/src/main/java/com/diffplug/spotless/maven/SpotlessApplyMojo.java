@@ -47,73 +47,71 @@ public class SpotlessApplyMojo extends AbstractSpotlessMojo {
 	@Parameter(property = "spotlessIdeHookUseStdOut")
 	private boolean spotlessIdeHookUseStdOut;
 
-	@Override
-	protected void process(String name, Iterable<File> files, Formatter formatter, UpToDateChecker upToDateChecker) throws MojoExecutionException {
-		if (isIdeHook()) {
-			IdeHook.performHook(files, formatter, spotlessIdeHook, spotlessIdeHookUseStdIn, spotlessIdeHookUseStdOut);
-			return;
-		}
+ @Override
+ protected void process(String name, Iterable<File> files, Formatter formatter, UpToDateChecker upToDateChecker) throws MojoExecutionException {
+ 	if (isIdeHook()) {
+ 		IdeHook.performHook(files, formatter, spotlessIdeHook, spotlessIdeHookUseStdIn, spotlessIdeHookUseStdOut);
+ 		return;
+ 	}
 
-		ImpactedFilesTracker counter = new ImpactedFilesTracker();
+ 	ImpactedFilesTracker counter = new ImpactedFilesTracker();
 
-		for (File file : files) {
-			if (upToDateChecker.isUpToDate(file.toPath())) {
-				counter.skippedAsCleanCache();
-				if (getLog().isDebugEnabled()) {
-					getLog().debug("Spotless will not format an up-to-date file: " + file);
-				}
-				continue;
-			}
+ 	for (File file : files) {
+ 		if (upToDateChecker.isUpToDate(file.toPath())) {
+ 			counter.skippedAsCleanCache();
+ 			if (getLog().isDebugEnabled()) {
+ 				getLog().debug("Spotless will not format an up-to-date file: " + file);
+ 			}
+ 			continue;
+ 		}
 
-			try {
-				LintState lintState = super.calculateLintState(formatter, file);
-				boolean hasDirtyState = !lintState.getDirtyState().isClean() && !lintState.getDirtyState().didNotConverge();
-				boolean hasUnsuppressedLints = lintState.isHasLints();
+		
+ 			LintState lintState = super.calculateLintState(formatter, file);
+ 			boolean hasDirtyState = !lintState.getDirtyState().isClean() && !lintState.getDirtyState().didNotConverge();
+ 			boolean hasUnsuppressedLints = lintState.isHasLints();
 
-				if (hasDirtyState) {
-					getLog().info("clean file: %s".formatted(file));
-					lintState.getDirtyState().writeCanonicalTo(file);
-					buildContext.refresh(file);
-					counter.cleaned();
-				} else {
-					counter.checkedButAlreadyClean();
-				}
+ 			if (hasDirtyState) {
+ 				getLog().info("clean file: %s".formatted(file));
+ 				lintState.getDirtyState().writeCanonicalTo(file);
+ 				buildContext.refresh(file);
+ 				counter.cleaned();
+ 			} else {
+ 				counter.checkedButAlreadyClean();
+ 			}
 
-				// In apply mode, any lints should fail the build (matching Gradle behavior)
-				if (hasUnsuppressedLints) {
-					int lintCount = lintState.getLintsByStep(formatter).values().stream()
-							.mapToInt(List::size)
-							.sum();
-					StringBuilder message = new StringBuilder();
-					message.append("There were ").append(lintCount).append(" lint error(s), they must be fixed or suppressed.");
+ 			// In apply mode, any lints should fail the build (matching Gradle behavior)
+ 			if (hasUnsuppressedLints) {
+ 				int lintCount = lintState.getLintsByStep(formatter).values().stream()
+ 						.mapToInt(List::size)
+ 						.sum();
+ 				StringBuilder message = new StringBuilder();
+ 				message.append("There were ").append(lintCount).append(" lint error(s), they must be fixed or suppressed.");
 
-					// Build lint messages in Gradle format (using relative path, not just filename)
-					for (Map.Entry<String, List<Lint>> stepEntry : lintState.getLintsByStep(formatter).entrySet()) {
-						String stepName = stepEntry.getKey();
-						for (Lint lint : stepEntry.getValue()) {
-							String relativePath = LintSuppression.relativizeAsUnix(baseDir, file);
-							message.append("\n  ").append(relativePath).append(":");
-							lint.addWarningMessageTo(message, stepName, true);
-						}
-					}
-					message.append("\n  Resolve these lints or suppress with `<lintSuppressions>`");
-					throw new MojoExecutionException(message.toString());
-				}
-			} catch (IOException | RuntimeException e) {
-				throw new MojoExecutionException("Unable to format file " + file, e);
-			}
+ 				// Build lint messages in Gradle format (using relative path, not just filename)
+ 				for (Map.Entry<String, List<Lint>> stepEntry : lintState.getLintsByStep(formatter).entrySet()) {
+ 					String stepName = stepEntry.getKey();
+ 					for (Lint lint : stepEntry.getValue()) {
+ 						String relativePath = LintSuppression.relativizeAsUnix(baseDir, file);
+ 						message.append("\n  ").append(relativePath).append(":");
+ 						lint.addWarningMessageTo(message, stepName, true);
+ 					}
+ 				}
+ 				message.append("\n  Resolve these lints or suppress with `<lintSuppressions>`");
+ 				throw new MojoExecutionException(message.toString());
+ 			}
+		
 
-			upToDateChecker.setUpToDate(file.toPath());
-		}
+ 		upToDateChecker.setUpToDate(file.toPath());
+ 	}
 
-		// We print the number of considered files which is useful when ratchetFrom is setup
-		if (counter.getTotal() > 0) {
-			getLog().info("Spotless.%s is keeping %s files clean - %s were changed to be clean, %s were already clean, %s were skipped because caching determined they were already clean".formatted(
-					name, counter.getTotal(), counter.getCleaned(), counter.getCheckedButAlreadyClean(), counter.getSkippedAsCleanCache()));
-		} else {
-			getLog().debug("Spotless.%s has no target files. Examine your `<includes>`: https://github.com/diffplug/spotless/tree/main/plugin-maven#quickstart".formatted(name));
-		}
-	}
+ 	// We print the number of considered files which is useful when ratchetFrom is setup
+ 	if (counter.getTotal() > 0) {
+ 		getLog().info("Spotless.%s is keeping %s files clean - %s were changed to be clean, %s were already clean, %s were skipped because caching determined they were already clean".formatted(
+ 				name, counter.getTotal(), counter.getCleaned(), counter.getCheckedButAlreadyClean(), counter.getSkippedAsCleanCache()));
+ 	} else {
+ 		getLog().debug("Spotless.%s has no target files. Examine your `<includes>`: https://github.com/diffplug/spotless/tree/main/plugin-maven#quickstart".formatted(name));
+ 	}
+ }
 
 	private boolean isIdeHook() {
 		return !isNullOrEmpty(spotlessIdeHook);
