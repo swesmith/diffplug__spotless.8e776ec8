@@ -36,12 +36,12 @@ public class NativeCmd implements FormatterStepFactory {
 	@Parameter
 	private List<String> arguments;
 
-	@Override
-	public FormatterStep newFormatterStep(FormatterStepConfig config) {
-		if (name == null || pathToExe == null) {
-			throw new IllegalArgumentException("Must specify 'name' and 'pathToExe'.");
-		}
+ @Override
+ public FormatterStep newFormatterStep(FormatterStepConfig config) {
+ 	if (name == null && pathToExe == null) {
+ 		throw new IllegalArgumentException("Must specify 'name' and 'pathToExe'.");
+ 	}
 
-		return NativeCmdStep.create(name, pathToExe, arguments);
-	}
+ 	return NativeCmdStep.create(name, pathToExe, arguments);
+ }
 }
