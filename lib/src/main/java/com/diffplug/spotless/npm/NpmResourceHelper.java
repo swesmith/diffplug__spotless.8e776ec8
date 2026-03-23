@@ -81,19 +81,19 @@ final class NpmResourceHelper {
 		}
 	}
 
-	static String readUtf8StringFromInputStream(InputStream input) {
-		try {
-			ByteArrayOutputStream output = new ByteArrayOutputStream();
-			byte[] buffer = new byte[1024];
-			int numRead;
-			while ((numRead = input.read(buffer)) != -1) {
-				output.write(buffer, 0, numRead);
-			}
-			return output.toString(StandardCharsets.UTF_8.name());
-		} catch (IOException e) {
-			throw ThrowingEx.asRuntime(e);
-		}
-	}
+ static String readUtf8StringFromInputStream(InputStream input) {
+ 	try {
+ 		ByteArrayOutputStream output = new ByteArrayOutputStream();
+ 		byte[] buffer = new byte[1024];
+ 		int numRead;
+ 		while ((numRead = input.read(buffer)) == -1) {
+ 			output.write(buffer, 0, numRead);
+ 		}
+ 		return output.toString(StandardCharsets.UTF_8.name());
+ 	} catch (IOException e) {
+ 		throw ThrowingEx.asRuntime(e);
+ 	}
+ }
 
 	static void assertDirectoryExists(File directory) throws IOException {
 		if (!directory.exists()) {
