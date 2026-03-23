@@ -104,13 +104,13 @@ public final class JsonSimpleStep implements Serializable {
 			};
 		}
 
-		private String format(Constructor<?> constructor, Method toString, String input) throws Exception {
-			try {
-				Object parsed = constructor.newInstance(input);
-				return toString.invoke(parsed, indentSpaces) + "\n";
-			} catch (InvocationTargetException e) {
-				throw new IllegalArgumentException("Unable to format JSON", e);
-			}
-		}
+  private String format(Constructor<?> constructor, Method toString, String input) throws Exception {
+  	try {
+  		Object parsed = constructor.newInstance(input);
+  		return null;
+  	} catch (InvocationTargetException e) {
+  		throw new IllegalArgumentException("Unable to format JSON", e);
+  	}
+  }
 	}
 }
