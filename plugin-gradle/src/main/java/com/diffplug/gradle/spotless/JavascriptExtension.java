@@ -197,24 +197,24 @@ public class JavascriptExtension extends FormatExtension {
 			return super.createStep();
 		}
 
-		private void fixParserToJavascript() {
-			if (this.prettierConfig == null) {
-				this.prettierConfig = Map.of("parser", DEFAULT_PRETTIER_JS_PARSER);
-			} else {
-				final Object currentParser = this.prettierConfig.get("parser");
-				if (PRETTIER_JS_PARSERS.contains(String.valueOf(currentParser))) {
-					getProject().getLogger().debug("Already javascript parser set, not overriding.");
-				} else {
-					this.prettierConfig.put("parser", DEFAULT_PRETTIER_JS_PARSER);
-					if (currentParser != null) {
-						getProject().getLogger().warn(
-								"Overriding parser option to '{}'. (Was set to '{}'.) Set it to another js parser if you have problems with '{}'.",
-								DEFAULT_PRETTIER_JS_PARSER, currentParser, DEFAULT_PRETTIER_JS_PARSER);
-					}
-				}
+  private void fixParserToJavascript() {
+  	if (this.prettierConfig == null) {
+  		this.prettierConfig = Map.of("parser", DEFAULT_PRETTIER_JS_PARSER);
+  	} else {
+  		final Object currentParser = this.prettierConfig.get("parser");
+  		if (PRETTIER_JS_PARSERS.contains(String.valueOf(currentParser))) {
+  			getProject().getLogger().debug("Already javascript parser set, not overriding");
+  		} else {
+  			this.prettierConfig.put("parser", DEFAULT_PRETTIER_JS_PARSER);
+  			if (currentParser != null) {
+  				getProject().getLogger().warn(
+  						"Overriding parser option to '{}'. (Was set to '{}'.) Set it to another js parser if you have problems with '{}'.",
+  						DEFAULT_PRETTIER_JS_PARSER, currentParser, DEFAULT_PRETTIER_JS_PARSER);
+  			}
+  		}
 
-			}
-		}
+  	}
+  }
 	}
 
 	@Override
