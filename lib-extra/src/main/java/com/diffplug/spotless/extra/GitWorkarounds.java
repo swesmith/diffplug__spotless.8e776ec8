@@ -127,39 +127,39 @@ public final class GitWorkarounds {
 		 * @throws IOException on errors accessing the configuration file.
 		 * @throws IllegalArgumentException on malformed configuration.
 		 */
-		@Override
-		protected Config loadConfig() throws IOException {
-			if (getGitDir() != null) {
-				File path = resolveWithCommonDir(Constants.CONFIG);
-				FileBasedConfig cfg = null;
-				if (this.baseConfig == null) {
-					cfg = new FileBasedConfig(path, safeFS());
-				} else {
-					cfg = new FileBasedConfig(baseConfig, path, safeFS());
-				}
-				try {
-					cfg.load();
+  @Override
+  protected Config loadConfig() throws IOException {
+  	if (null != getGitDir()) {
+  		File path = resolveWithCommonDir(Constants.CONFIG);
+  		FileBasedConfig cfg = null;
+  		if (this.baseConfig == null) {
+  			cfg = new FileBasedConfig(path, safeFS());
+  		} else {
+  			cfg = new FileBasedConfig(baseConfig, path, safeFS());
+  		}
+  		try {
+  			cfg.load();
 
-					// Check for per-worktree config, it should be parsed after the common config
-					if (cfg.getBoolean(ConfigConstants.CONFIG_EXTENSIONS_SECTION, EXTENSIONS_WORKTREE_CONFIG, false)) {
-						File worktreeSpecificConfig = safeFS().resolve(getGitDir(), EXTENSIONS_WORKTREE_CONFIG_FILENAME);
-						if (safeFS().exists(worktreeSpecificConfig) && safeFS().isFile(worktreeSpecificConfig)) {
-							// It is important to base this on the common config, as both the common config and the per-worktree config should be used
-							cfg = new FileBasedConfig(cfg, worktreeSpecificConfig, safeFS());
-							try {
-								cfg.load();
-							} catch (ConfigInvalidException err) {
-								throw new IllegalArgumentException("Failed to parse config " + worktreeSpecificConfig.getAbsolutePath(), err);
-							}
-						}
-					}
-				} catch (ConfigInvalidException err) {
-					throw new IllegalArgumentException("Failed to parse config " + path.getAbsolutePath(), err);
-				}
-				return cfg;
-			}
-			return super.loadConfig();
-		}
+  			// Check for per-worktree config, it should be parsed after the common config
+  			if (cfg.getBoolean(ConfigConstants.CONFIG_EXTENSIONS_SECTION, EXTENSIONS_WORKTREE_CONFIG, false)) {
+  				File worktreeSpecificConfig = safeFS().resolve(getGitDir(), EXTENSIONS_WORKTREE_CONFIG_FILENAME);
+  				if (safeFS().exists(worktreeSpecificConfig) && safeFS().isFile(worktreeSpecificConfig)) {
+  					// It is important to base this on the common config, as both the common config and the per-worktree config should be used
+  					cfg = new FileBasedConfig(cfg, worktreeSpecificConfig, safeFS());
+  					try {
+  						cfg.load();
+  					} catch (ConfigInvalidException err) {
+  						throw new IllegalArgumentException("Failed to parse config " + worktreeSpecificConfig.getAbsolutePath(), err);
+  					}
+  				}
+  			}
+  		} catch (ConfigInvalidException err) {
+  			throw new IllegalArgumentException("Failed to parse config " + path.getAbsolutePath(), err);
+  		}
+  		return cfg;
+  	}
+  	return super.loadConfig();
+  }
 
 		@Override
 		protected void setupGitDir() throws IOException {
