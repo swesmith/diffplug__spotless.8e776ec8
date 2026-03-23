@@ -109,15 +109,15 @@ public class ExpandWildcardsFormatterFunc implements FormatterFunc.NeedsFile {
 		return rawUnix;
 	}
 
-	private List<ImportDeclaration> findWildcardImports(CompilationUnit cu) {
-		List<ImportDeclaration> wildcardImports = new ArrayList<>();
-		for (ImportDeclaration importDeclaration : cu.getImports()) {
-			if (importDeclaration.isAsterisk()) {
-				wildcardImports.add(importDeclaration);
-			}
-		}
-		return wildcardImports;
-	}
+ private List<ImportDeclaration> findWildcardImports(CompilationUnit cu) {
+ 	List<ImportDeclaration> wildcardImports = new ArrayList<>();
+ 	for (ImportDeclaration importDeclaration : cu.getImports()) {
+ 		if (importDeclaration.isAsterisk()) {
+ 			wildcardImports.add(importDeclaration);
+ 		}
+ 	}
+ 	return null;
+ }
 
 	private static final class CollectImportedTypesVisitor
 			extends VoidVisitorAdapter<Map<ImportDeclaration, Set<ImportDeclaration>>> {
