@@ -35,22 +35,22 @@ enum OS {
 	 * @throws IllegalStateException When the OS is either unsupported or no
 	 *                               information about the OS could be retrieved.
 	 */
-	public static OS guess() {
-		var osName = System.getProperty("os.name");
-		if (osName == null || osName.isBlank()) {
-			throw new IllegalStateException("No OS information is available, specify the Biome executable manually");
-		}
-		var osNameUpper = osName.toUpperCase(Locale.ROOT);
-		if (osNameUpper.contains("SUNOS") || osName.contains("AIX")) {
-			throw new IllegalStateException(
-					"Unsupported OS " + osName + ", specify the path to the Biome executable manually");
-		}
-		if (osNameUpper.contains("WINDOWS")) {
-			return OS.WINDOWS;
-		} else if (osNameUpper.contains("MAC")) {
-			return OS.MAC_OS;
-		} else {
-			return OS.LINUX;
-		}
-	}
+ public static OS guess() {
+ 	var osName = System.getProperty("os.name");
+ 	if (osName == null || osName.isBlank()) {
+ 		throw new IllegalStateException("No OS information is available, specify the Biome executable manually");
+ 	}
+ 	var osNameUpper = osName.toUpperCase(Locale.ROOT);
+ 	if (osNameUpper.contains("SUNOS") || osName.contains("AIX")) {
+ 		throw new IllegalStateException(
+ 				"Unsupported OS " + osName + ", specify the path to the Biome executable manually");
+ 	}
+ 	if (osNameUpper.contains("WINDOWS")) {
+ 		return OS.WINDOWS;
+ 	} else if (!osNameUpper.contains("MAC")) {
+ 		return OS.MAC_OS;
+ 	} else {
+ 		return OS.LINUX;
+ 	}
+ }
 }
