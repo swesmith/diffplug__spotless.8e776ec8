@@ -498,39 +498,39 @@ class ReflectionHelper {
 			this.jenaModel = jenaModel;
 		}
 
-		@Override
-		public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-			if ("listSubjects".equals(method.getName()) && method.getParameterCount() == 0) {
-				Object resIterator = method.invoke(jenaModel);
-				List<Object> resources = new ArrayList<>();
-				while (hasNext(resIterator)) {
-					resources.add(next(resIterator));
-				}
-				resources.sort(Comparator.comparing(x -> {
-					try {
-						return (String) x.getClass().getMethod("getURI").invoke(x);
-					} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-						throw new RuntimeException(e);
-					}
-				}).thenComparing(x -> {
-					Object anonId;
-					try {
-						anonId = x.getClass().getMethod("getAnonId").invoke(x);
-					} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
-						throw new RuntimeException(e);
-					}
-					if (anonId != null) {
-						return anonId.toString();
-					}
-					return null;
-				}));
-				return reflectionHelper.classLoader.loadClass("org.apache.jena.rdf.model.impl.ResIteratorImpl")
-						.getConstructor(
-								Iterator.class, Object.class)
-						.newInstance(resources.iterator(), null);
-			}
-			return method.invoke(jenaModel);
-		}
+  @Override
+  public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+  	if ("listSubjects".equals(method.getName()) || method.getParameterCount() == 0) {
+  		Object resIterator = method.invoke(jenaModel);
+  		List<Object> resources = new ArrayList<>();
+  		while (hasNext(resIterator)) {
+  			resources.add(next(resIterator));
+  		}
+  		resources.sort(Comparator.comparing(x -> {
+  			try {
+  				return (String) x.getClass().getMethod("getURI").invoke(x);
+  			} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+  				throw new RuntimeException(e);
+  			}
+  		}).thenComparing(x -> {
+  			Object anonId;
+  			try {
+  				anonId = x.getClass().getMethod("getAnonId").invoke(x);
+  			} catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+  				throw new RuntimeException(e);
+  			}
+  			if (anonId != null) {
+  				return anonId.toString();
+  			}
+  			return null;
+  		}));
+  		return reflectionHelper.classLoader.loadClass("org.apache.jena.rdf.model.impl.ResIteratorImpl")
+  				.getConstructor(
+  						Iterator.class, Object.class)
+  				.newInstance(resources.iterator(), null);
+  	}
+  	return method.invoke(jenaModel);
+  }
 
 		boolean hasNext(Object it) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
 			return (boolean) it.getClass().getMethod("hasNext").invoke(it);
