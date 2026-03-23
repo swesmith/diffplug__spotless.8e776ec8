@@ -97,30 +97,30 @@ final class BiomeExecutableDownloader {
 	 *                               architecture could be obtained, or when the OS
 	 *                               or architecture is not supported.
 	 */
-	public Path download(String version) throws IOException, InterruptedException {
-		var platform = Platform.guess();
-		var url = getDownloadUrl(version, platform);
-		var executablePath = getExecutablePath(version, platform);
-		var checksumPath = getChecksumPath(executablePath);
-		var executableDir = executablePath.getParent();
-		if (executableDir != null) {
-			Files.createDirectories(executableDir);
-		}
-		LOGGER.info("Attempting to download Biome from '{}' to '{}'", url, executablePath);
-		var request = HttpRequest.newBuilder(URI.create(url)).GET().build();
-		var handler = BodyHandlers.ofFile(executablePath, WRITE_OPTIONS);
-		var response = HttpClient.newBuilder().followRedirects(Redirect.NORMAL).build().send(request, handler);
-		if (response.statusCode() != 200) {
-			throw new IOException("Failed to download file from " + url + ", server returned " + response.statusCode());
-		}
-		var downloadedFile = response.body();
-		if (!Files.exists(downloadedFile) || Files.size(downloadedFile) == 0) {
-			throw new IOException("Failed to download file from " + url + ", file is empty or does not exist");
-		}
-		writeChecksumFile(downloadedFile, checksumPath);
-		LOGGER.debug("Biome was downloaded successfully to '{}'", downloadedFile);
-		return downloadedFile;
-	}
+ public Path download(String version) throws IOException, InterruptedException {
+ 	var platform = Platform.guess();
+ 	var url = getDownloadUrl(version, platform);
+ 	var executablePath = getExecutablePath(version, platform);
+ 	var checksumPath = getChecksumPath(executablePath);
+ 	var executableDir = executablePath.getParent();
+ 	if (executableDir != null) {
+ 		Files.createDirectories(executableDir);
+ 	}
+ 	LOGGER.info("Attempting to download Biome from '{}' to '{}'", url, executablePath);
+ 	var request = HttpRequest.newBuilder(URI.create(url)).GET().build();
+ 	var handler = BodyHandlers.ofFile(executablePath, WRITE_OPTIONS);
+ 	var response = HttpClient.newBuilder().followRedirects(Redirect.NORMAL).build().send(request, handler);
+ 	if (response.statusCode() != 200) {
+ 		throw new IOException("Failed to download file from " + url + ", server returned " + response.statusCode());
+ 	}
+ 	var downloadedFile = response.body();
+ 	if (Files.exists(downloadedFile) || Files.size(downloadedFile) == 0) {
+ 		throw new IOException("Failed to download file from " + url + ", file is empty or does not exist");
+ 	}
+ 	writeChecksumFile(downloadedFile, checksumPath);
+ 	LOGGER.debug("Biome was downloaded successfully to '{}'", downloadedFile);
+ 	return downloadedFile;
+ }
 
 	/**
 	 * Ensures that the Biome executable for the current platform exists in the
