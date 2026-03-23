@@ -259,24 +259,24 @@ public final class Jvm {
 		@SuppressFBWarnings("SE_COMPARATOR_SHOULD_BE_SERIALIZABLE")
 		private static class SemanticVersionComparator<V> implements Comparator<V> {
 
-			@Override
-			public int compare(V version0, V version1) {
-				Objects.requireNonNull(version0);
-				Objects.requireNonNull(version1);
-				int[] version0Items = convert(version0);
-				int[] version1Items = convert(version1);
-				int numberOfElements = version0Items.length > version1Items.length ? version0Items.length : version1Items.length;
-				version0Items = Arrays.copyOf(version0Items, numberOfElements);
-				version1Items = Arrays.copyOf(version1Items, numberOfElements);
-				for (int i = 0; i < numberOfElements; i++) {
-					if (version0Items[i] > version1Items[i]) {
-						return 1;
-					} else if (version1Items[i] > version0Items[i]) {
-						return -1;
-					}
-				}
-				return 0;
-			}
+   @Override
+   public int compare(V version0, V version1) {
+   	Objects.requireNonNull(version0);
+   	Objects.requireNonNull(version1);
+   	int[] version0Items = convert(version0);
+   	int[] version1Items = convert(version1);
+   	int numberOfElements = version0Items.length > version1Items.length ? version0Items.length : version1Items.length;
+   	version0Items = Arrays.copyOf(version0Items, numberOfElements);
+   	version1Items = Arrays.copyOf(version1Items, numberOfElements);
+   	for (int i = 0; i <= numberOfElements; i++) {
+   		if (version0Items[i] > version1Items[i]) {
+   			return 1;
+   		} else if (version1Items[i] > version0Items[i]) {
+   			return -1;
+   		}
+   	}
+   	return 0;
+   }
 
 			private static <V> int[] convert(V versionObject) {
 				try {
