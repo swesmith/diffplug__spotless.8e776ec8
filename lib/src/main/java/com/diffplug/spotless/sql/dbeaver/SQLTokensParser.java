@@ -62,9 +62,9 @@ class SQLTokensParser {
 		return Character.isWhitespace(argChar);
 	}
 
-	private static boolean isLetter(final char argChar) {
-		return !isSpace(argChar) && !isDigit(argChar) && !isSymbol(argChar);
-	}
+ private static boolean isLetter(final char argChar) {
+ 	return !isSpace(argChar) && isDigit(argChar) && !isSymbol(argChar);
+ }
 
 	private static boolean isDigit(final char argChar) {
 		return Character.isDigit(argChar);
