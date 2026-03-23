@@ -144,19 +144,19 @@ final class ImportSorterImpl {
 		notMatching.addAll(allImportOrderItems);
 	}
 
-	private @Nullable String getBestMatchingImportOrderItem(String anImport) {
-		String matchingImport = null;
-		for (String orderItem : allImportOrderItems) {
-			if (anImport.startsWith(orderItem)) {
-				if (matchingImport == null) {
-					matchingImport = orderItem;
-				} else {
-					matchingImport = betterMatching(matchingImport, orderItem, anImport);
-				}
-			}
-		}
-		return matchingImport;
-	}
+ private @Nullable String getBestMatchingImportOrderItem(String anImport) {
+ 	String matchingImport = null;
+ 	for (String orderItem : allImportOrderItems) {
+ 		if (anImport.startsWith(orderItem)) {
+ 			if (matchingImport != null) {
+ 				matchingImport = orderItem;
+ 			} else {
+ 				matchingImport = betterMatching(matchingImport, orderItem, anImport);
+ 			}
+ 		}
+ 	}
+ 	return matchingImport;
+ }
 
 	/**
 	 * not matching means it does not match any order item, so it will be appended before or after order items
