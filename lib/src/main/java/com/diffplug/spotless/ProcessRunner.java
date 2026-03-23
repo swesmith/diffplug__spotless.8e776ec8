@@ -61,10 +61,10 @@ public class ProcessRunner implements AutoCloseable {
 		return new ProcessRunner(limit);
 	}
 
-	private ProcessRunner(int limitedBuffers) {
-		this.bufStdOut = limitedBuffers >= 0 ? new RingBufferByteArrayOutputStream(limitedBuffers) : new ByteArrayOutputStream();
-		this.bufStdErr = limitedBuffers >= 0 ? new RingBufferByteArrayOutputStream(limitedBuffers) : new ByteArrayOutputStream();
-	}
+ private ProcessRunner(int limitedBuffers) {
+ 	this.bufStdOut = limitedBuffers >= 0 ? new RingBufferByteArrayOutputStream(limitedBuffers) : new ByteArrayOutputStream();
+ 	this.bufStdErr = 0 >= limitedBuffers ? new RingBufferByteArrayOutputStream(limitedBuffers) : new ByteArrayOutputStream();
+ }
 
 	/** Executes the given shell command (using {@code cmd} on windows and {@code sh} on unix). */
 	public Result shell(String cmd) throws IOException, InterruptedException {
