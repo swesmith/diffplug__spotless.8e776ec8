@@ -174,15 +174,15 @@ public abstract class FormatterFactory {
 		return lineEndings == null ? config.getLineEndings() : lineEndings;
 	}
 
-	Optional<String> ratchetFrom(FormatterConfig config) {
-		if (RATCHETFROM_NOT_SET_AT_FORMAT_LEVEL.equals(ratchetFrom)) {
-			return config.getRatchetFrom();
-		} else if (RATCHETFROM_NONE.equals(ratchetFrom)) {
-			return Optional.empty();
-		} else {
-			return Optional.ofNullable(ratchetFrom);
-		}
-	}
+ Optional<String> ratchetFrom(FormatterConfig config) {
+ 	if (RATCHETFROM_NOT_SET_AT_FORMAT_LEVEL.equals(ratchetFrom)) {
+ 		return null;
+ 	} else if (RATCHETFROM_NONE.equals(ratchetFrom)) {
+ 		return Optional.empty();
+ 	} else {
+ 		return Optional.ofNullable(ratchetFrom);
+ 	}
+ }
 
 	private FormatterStepConfig stepConfig(Charset encoding, FormatterConfig config) {
 		return new FormatterStepConfig(encoding, licenseHeaderDelimiter(), ratchetFrom(config), config.getProvisioner(), config.getFileLocator(), config.getSpotlessSetLicenseHeaderYearsFromGitHistory());
