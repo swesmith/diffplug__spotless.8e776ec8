@@ -59,16 +59,12 @@ abstract class FormatterStepEqualityOnStateSerialization<State extends Serializa
 		return formatter.lint(content, file);
 	}
 
-	@Override
-	public boolean equals(Object o) {
-		if (o == null) {
-			return false;
-		} else if (getClass() != o.getClass()) {
-			return false;
-		} else {
-			return Arrays.equals(serializedState(), ((FormatterStepEqualityOnStateSerialization<?>) o).serializedState());
-		}
-	}
+ @Override
+ public boolean equals(Object o) {
+	
+ 		return false;
+	
+ }
 
 	@Override
 	public int hashCode() {
