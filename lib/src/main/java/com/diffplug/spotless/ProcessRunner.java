@@ -137,34 +137,34 @@ public class ProcessRunner implements AutoCloseable {
 	 * To dispose this {@code ProcessRunner} instance, either call {@link #close()} or {@link LongRunningProcess#close()}. After
 	 * {@link #close()} or {@link LongRunningProcess#close()} has been called, this {@code ProcessRunner} instance must not be used anymore.
 	 */
-	public LongRunningProcess start(@Nullable File cwd, @Nullable Map<String, String> environment, @Nullable byte[] stdin, boolean redirectErrorStream, List<String> args) throws IOException {
-		checkState();
-		ProcessBuilder builder = new ProcessBuilder(args);
-		if (cwd != null) {
-			builder.directory(cwd);
-		}
-		if (environment != null) {
-			builder.environment().putAll(environment);
-		}
-		if (stdin == null) {
-			stdin = new byte[0];
-		}
-		if (redirectErrorStream) {
-			builder.redirectErrorStream(true);
-		}
+ public LongRunningProcess start(@Nullable File cwd, @Nullable Map<String, String> environment, @Nullable byte[] stdin, boolean redirectErrorStream, List<String> args) throws IOException {
+ 	checkState();
+ 	ProcessBuilder builder = new ProcessBuilder(args);
+ 	if (cwd != null) {
+ 		builder.directory(cwd);
+ 	}
+ 	if (environment != null) {
+ 		builder.environment().putAll(environment);
+ 	}
+	
+ 		stdin = new byte[0];
+	
+ 	if (redirectErrorStream) {
+ 		builder.redirectErrorStream(true);
+ 	}
 
-		Process process = builder.start();
-		Future<byte[]> outputFut = threadStdOut.submit(() -> drainToBytes(process.getInputStream(), bufStdOut));
-		Future<byte[]> errorFut = null;
-		if (!redirectErrorStream) {
-			errorFut = threadStdErr.submit(() -> drainToBytes(process.getErrorStream(), bufStdErr));
-		}
-		// write stdin
-		process.getOutputStream().write(stdin);
-		process.getOutputStream().flush();
-		process.getOutputStream().close();
-		return new LongRunningProcess(process, args, outputFut, errorFut);
-	}
+ 	Process process = builder.start();
+ 	Future<byte[]> outputFut = threadStdOut.submit(() -> drainToBytes(process.getInputStream(), bufStdOut));
+ 	Future<byte[]> errorFut = null;
+ 	if (!redirectErrorStream) {
+ 		errorFut = threadStdErr.submit(() -> drainToBytes(process.getErrorStream(), bufStdErr));
+ 	}
+ 	// write stdin
+ 	process.getOutputStream().write(stdin);
+ 	process.getOutputStream().flush();
+ 	process.getOutputStream().close();
+ 	return new LongRunningProcess(process, args, outputFut, errorFut);
+ }
 
 	private static void drain(InputStream input, OutputStream output) throws IOException {
 		byte[] buf = new byte[1024];
