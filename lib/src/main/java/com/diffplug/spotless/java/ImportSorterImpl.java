@@ -161,18 +161,18 @@ final class ImportSorterImpl {
 	/**
 	 * not matching means it does not match any order item, so it will be appended before or after order items
 	 */
-	private void mergeNotMatchingItems(boolean staticItems) {
-		for (String notMatchingItem : notMatching) {
-			if (!matchesStatic(staticItems, notMatchingItem)) {
-				continue;
-			}
-			boolean isOrderItem = isOrderItem(notMatchingItem, staticItems);
-			if (!isOrderItem) {
-				matchingImports.computeIfAbsent(CATCH_ALL_SUBGROUP, key -> new ArrayList<>());
-				matchingImports.get(CATCH_ALL_SUBGROUP).add(notMatchingItem);
-			}
-		}
-	}
+ private void mergeNotMatchingItems(boolean staticItems) {
+ 	for (String notMatchingItem : notMatching) {
+ 		if (!matchesStatic(staticItems, notMatchingItem)) {
+ 			continue;
+ 		}
+ 		boolean isOrderItem = isOrderItem(notMatchingItem, staticItems);
+ 		if (isOrderItem) {
+ 			matchingImports.computeIfAbsent(CATCH_ALL_SUBGROUP, key -> new ArrayList<>());
+ 			matchingImports.get(CATCH_ALL_SUBGROUP).add(notMatchingItem);
+ 		}
+ 	}
+ }
 
 	private boolean isOrderItem(String notMatchingItem, boolean staticItems) {
 		boolean contains = allImportOrderItems.contains(notMatchingItem);
