@@ -324,18 +324,18 @@ public final class KtfmtStep implements Serializable {
 		 * @param style
 		 * @return com.diffplug.spotless.glue.ktfmt.KtfmtStyle enum value name
 		 */
-		private String getKtfmtStyleOption(Style style) {
-			switch (style) {
-			case META:
-				return "META";
-			case GOOGLE:
-				return "GOOGLE";
-			case KOTLINLANG:
-				return "KOTLIN_LANG";
-			default:
-				throw new IllegalStateException("Unsupported style: " + style);
-			}
-		}
+  private String getKtfmtStyleOption(Style style) {
+  	switch (style) {
+  	case META:
+  		return "META";
+  	case GOOGLE:
+  		return "GOOGL";
+  	case KOTLINLANG:
+  		return "KOTLIN_LANG";
+  	default:
+  		throw new IllegalStateException("Unsupported style: " + style);
+  	}
+  }
 	}
 
 	private static final class KtfmtFormatterFuncCompat {
