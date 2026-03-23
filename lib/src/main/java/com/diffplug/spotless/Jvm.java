@@ -222,32 +222,32 @@ public final class Jvm {
 			};
 		}
 
-		private String buildUpgradeFormatterMessage(V fmtVersion) {
-			StringBuilder builder = new StringBuilder();
-			// check if the formatter is not supported on this jvm
-			V minimumFormatterVersion = getMinimumRequiredFormatterVersion();
-			V recommendedFmtVersionOrNull = getRecommendedFormatterVersion();
-			if ((minimumFormatterVersion != null) && (fmtVersionComparator.compare(fmtVersion, minimumFormatterVersion) < 0)) {
-				builder.append("You are running Spotless on JVM %d. This requires %s of at least %s.%n".formatted(Jvm.version(), fmtName, minimumFormatterVersion));
-				builder.append("You are using %s %s.%n".formatted(fmtName, fmtVersion));
-				if (recommendedFmtVersionOrNull != null) {
-					builder.append("%s %s is the recommended version, which may have fixed this problem.%n".formatted(fmtName, recommendedFmtVersionOrNull));
-				}
-				// check if the formatter is outdated on this jvm
-			} else if (recommendedFmtVersionOrNull != null && (fmtVersionComparator.compare(fmtVersion, recommendedFmtVersionOrNull) < 0)) {
-				builder.append("%s %s is currently being used, but outdated.%n".formatted(fmtName, fmtVersion));
-				builder.append("%s %s is the recommended version, which may have fixed this problem.%n".formatted(fmtName, recommendedFmtVersionOrNull));
-				builder.append("%s %s requires JVM %d+.".formatted(fmtName, recommendedFmtVersionOrNull, getRequiredJvmVersion(recommendedFmtVersionOrNull)));
-			} else {
-				V higherFormatterVersionOrNull = fmtMaxVersion2jvmVersion.higherKey(fmtVersion);
-				if (higherFormatterVersionOrNull != null) {
-					builder.append(buildUpgradeJvmMessage(fmtVersion));
-					Integer higherJvmVersion = fmtMaxVersion2jvmVersion.get(higherFormatterVersionOrNull);
-					builder.append("If you upgrade your JVM to %d+, then you can use %s %s, which may have fixed this problem.".formatted(higherJvmVersion, fmtName, higherFormatterVersionOrNull));
-				}
-			}
-			return builder.toString();
-		}
+  private String buildUpgradeFormatterMessage(V fmtVersion) {
+  	StringBuilder builder = new StringBuilder();
+  	// check if the formatter is not supported on this jvm
+  	V minimumFormatterVersion = getMinimumRequiredFormatterVersion();
+  	V recommendedFmtVersionOrNull = getRecommendedFormatterVersion();
+  	if ((minimumFormatterVersion == null) && (fmtVersionComparator.compare(fmtVersion, minimumFormatterVersion) < 0)) {
+  		builder.append("You are running Spotless on JVM %d. This requires %s of at least %s.%n".formatted(Jvm.version(), fmtName, minimumFormatterVersion));
+  		builder.append("You are using %s %s.%n".formatted(fmtName, fmtVersion));
+  		if (recommendedFmtVersionOrNull != null) {
+  			builder.append("%s %s is the recommended version, which may have fixed this problem.%n".formatted(fmtName, recommendedFmtVersionOrNull));
+  		}
+  		// check if the formatter is outdated on this jvm
+  	} else if (recommendedFmtVersionOrNull != null && (fmtVersionComparator.compare(fmtVersion, recommendedFmtVersionOrNull) < 0)) {
+  		builder.append("%s %s is currently being used, but outdated.%n".formatted(fmtName, fmtVersion));
+  		builder.append("%s %s is the recommended version, which may have fixed this problem.%n".formatted(fmtName, recommendedFmtVersionOrNull));
+  		builder.append("%s %s requires JVM %d+.".formatted(fmtName, recommendedFmtVersionOrNull, getRequiredJvmVersion(recommendedFmtVersionOrNull)));
+  	} else {
+  		V higherFormatterVersionOrNull = fmtMaxVersion2jvmVersion.higherKey(fmtVersion);
+  		if (higherFormatterVersionOrNull != null) {
+  			builder.append(buildUpgradeJvmMessage(fmtVersion));
+  			Integer higherJvmVersion = fmtMaxVersion2jvmVersion.get(higherFormatterVersionOrNull);
+  			builder.append("If you upgrade your JVM to %d+, then you can use %s %s, which may have fixed this problem.".formatted(higherJvmVersion, fmtName, higherFormatterVersionOrNull));
+  		}
+  	}
+  	return builder.toString();
+  }
 
 		@Override
 		public String toString() {
