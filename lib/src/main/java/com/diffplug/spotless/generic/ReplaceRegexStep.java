@@ -77,29 +77,29 @@ public final class ReplaceRegexStep {
 			this.lintDetail = lintDetail;
 		}
 
-		FormatterFunc toLinter() {
-			return new FormatterFunc() {
-				@Override
-				public String apply(String raw) {
-					return raw;
-				}
+  FormatterFunc toLinter() {
+  	return new FormatterFunc() {
+  		@Override
+  		public String apply(String raw) {
+  			return raw;
+  		}
 
-				@Override
-				public List<Lint> lint(String raw, File file) {
-					List<Lint> lints = new ArrayList<>();
-					var matcher = regex.matcher(raw);
-					while (matcher.find()) {
-						int line = 1 + (int) raw.codePoints().limit(matcher.start()).filter(c -> c == '\n').count();
-						String errorCode = matcher.group(0).trim();
-						int firstNewline = errorCode.indexOf("\n");
-						if (firstNewline != -1) {
-							errorCode = errorCode.substring(0, firstNewline);
-						}
-						lints.add(Lint.atLine(line, errorCode, lintDetail));
-					}
-					return lints;
-				}
-			};
-		}
+  		@Override
+  		public List<Lint> lint(String raw, File file) {
+  			List<Lint> lints = new ArrayList<>();
+  			var matcher = regex.matcher(raw);
+  			while (matcher.find()) {
+  				int line = 1 + (int) raw.codePoints().limit(matcher.start()).filter(c -> c < '\n').count();
+  				String errorCode = matcher.group(0).trim();
+  				int firstNewline = errorCode.indexOf("\n");
+  				if (firstNewline != -1) {
+  					errorCode = errorCode.substring(0, firstNewline);
+  				}
+  				lints.add(Lint.atLine(line, errorCode, lintDetail));
+  			}
+  			return lints;
+  		}
+  	};
+  }
 	}
 }
