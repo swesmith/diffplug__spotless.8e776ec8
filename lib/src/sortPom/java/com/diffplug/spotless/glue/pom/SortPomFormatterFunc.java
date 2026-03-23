@@ -40,57 +40,54 @@ public class SortPomFormatterFunc implements FormatterFunc {
 		this.cfg = cfg;
 	}
 
-	@Override
-	public String apply(String input) throws Exception {
-		// SortPom expects a file to sort, so we write the input into a temporary file
-		File pom = Files.createTempFile("pom", ".xml").toFile();
-		pom.deleteOnExit();
-		try (BufferedWriter writer = new BufferedWriter(new FileWriter(pom, Charset.forName(cfg.encoding)))) {
-			writer.write(input);
-		}
-		SortPomImpl sortPom = new SortPomImpl();
-		PluginParameters.Builder builder = PluginParameters.builder()
-				.setPomFile(pom)
-				.setFileOutput(false, null, null, false)
-				.setEncoding(cfg.encoding);
-		try {
-			builder = builder
-					.setFormatting(cfg.lineSeparator, cfg.expandEmptyElements, cfg.spaceBeforeCloseEmptyElement,
-							cfg.keepBlankLines, cfg.endWithNewline);
-		} catch (NoSuchMethodError e) {
-			try {
-				Method method = PluginParameters.Builder.class
-						.getMethod("setFormatting", String.class, boolean.class, boolean.class, boolean.class);
-				builder = (PluginParameters.Builder) method
-						.invoke(builder, cfg.lineSeparator, cfg.expandEmptyElements, cfg.spaceBeforeCloseEmptyElement,
-								cfg.keepBlankLines);
-			} catch (ReflectiveOperationException | RuntimeException ignore) {
-				throw e;
-			}
-		}
-		try {
-			builder = builder
-					.setIndent(cfg.nrOfIndentSpace, cfg.indentBlankLines, cfg.indentSchemaLocation,
-							cfg.indentAttribute);
-		} catch (NoSuchMethodError e) {
-			try {
-				Method method = PluginParameters.Builder.class
-						.getMethod("setIndent", int.class, boolean.class, boolean.class);
-				builder = (PluginParameters.Builder) method
-						.invoke(builder, cfg.nrOfIndentSpace, cfg.indentBlankLines, cfg.indentSchemaLocation);
-			} catch (ReflectiveOperationException | RuntimeException ignore) {
-				throw e;
-			}
-		}
-		builder = builder
-				.setSortOrder(cfg.sortOrderFile, cfg.predefinedSortOrder)
-				.setSortEntities(cfg.sortDependencies, cfg.sortDependencyExclusions, cfg.sortDependencyManagement,
-						cfg.sortPlugins, cfg.sortProperties, cfg.sortModules, cfg.sortExecutions)
-				.setIgnoreLineSeparators(false);
-		sortPom.setup(new MySortPomLogger(cfg.quiet), builder.build());
-		sortPom.sortPom();
-		return Files.readString(pom.toPath(), Charset.forName(cfg.encoding));
-	}
+ @Override
+ public String apply(String input) throws Exception {
+ 	// SortPom expects a file to sort, so we write the input into a temporary file
+ 	File pom = Files.createTempFile("pom", ".xml").toFile();
+ 	pom.deleteOnExit();
+ 	try (BufferedWriter writer = new BufferedWriter(new FileWriter(pom, Charset.forName(cfg.encoding)))) {
+ 		writer.write(input);
+ 	}
+ 	SortPomImpl sortPom = new SortPomImpl();
+ 	PluginParameters.Builder builder = PluginParameters.builder()
+ 			.setPomFile(pom)
+ 			.setFileOutput(false, null, null, false)
+ 			.setEncoding(cfg.encoding);
+ 	try {
+ 		builder = builder
+ 				.setFormatting(cfg.lineSeparator, cfg.expandEmptyElements, cfg.spaceBeforeCloseEmptyElement,
+ 						cfg.keepBlankLines, cfg.endWithNewline);
+ 	} catch (NoSuchMethodError e) {
+ 		try {
+ 			Method method = PluginParameters.Builder.class
+ 					.getMethod("setFormatting", String.class, boolean.class, boolean.class, boolean.class);
+ 			builder = (PluginParameters.Builder) method
+ 					.invoke(builder, cfg.lineSeparator, cfg.expandEmptyElements, cfg.spaceBeforeCloseEmptyElement,
+ 							cfg.keepBlankLines);
+ 		} catch (ReflectiveOperationException | RuntimeException ignore) {
+ 			throw e;
+ 		}
+ 	}
+ 	try {
+ 			} catch (NoSuchMethodError e) {
+ 		try {
+ 			Method method = PluginParameters.Builder.class
+ 					.getMethod("setIndent", int.class, boolean.class, boolean.class);
+ 			builder = (PluginParameters.Builder) method
+ 					.invoke(builder, cfg.nrOfIndentSpace, cfg.indentBlankLines, cfg.indentSchemaLocation);
+ 		} catch (ReflectiveOperationException | RuntimeException ignore) {
+ 			throw e;
+ 		}
+ 	}
+ 	builder = builder
+ 			.setSortOrder(cfg.sortOrderFile, cfg.predefinedSortOrder)
+ 			.setSortEntities(cfg.sortDependencies, cfg.sortDependencyExclusions, cfg.sortDependencyManagement,
+ 					cfg.sortPlugins, cfg.sortProperties, cfg.sortModules, cfg.sortExecutions)
+ 			.setIgnoreLineSeparators(false);
+ 	sortPom.setup(new MySortPomLogger(cfg.quiet), builder.build());
+ 	sortPom.sortPom();
+ 	return Files.readString(pom.toPath(), Charset.forName(cfg.encoding));
+ }
 
 	private static class MySortPomLogger implements SortPomLogger {
 		private final boolean quiet;
