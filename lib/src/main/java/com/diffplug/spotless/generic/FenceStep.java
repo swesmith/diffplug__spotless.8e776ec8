@@ -203,32 +203,31 @@ public final class FenceStep {
 
 		private Formatter formatter;
 
-		@Override
-		public String applyWithFile(String unix, File file) throws Exception {
-			if (formatter == null) {
-				formatter = buildFormatter();
-			}
-			List<String> groups = groupsZeroed();
-			Matcher matcher = regex.matcher(unix);
-			switch (kind) {
-			case APPLY:
-				while (matcher.find()) {
-					// apply the formatter to each group
-					groups.add(formatter.compute(matcher.group(1), file));
-				}
-				// and then assemble the result right away
-				return assembleGroups(unix);
-			case PRESERVE:
-				while (matcher.find()) {
-					// store whatever is within the open/close tags
-					groups.add(matcher.group(1));
-				}
-				String formatted = formatter.compute(unix, file);
-				return assembleGroups(formatted);
-			default:
-				throw new Error();
-			}
-		}
+  @Override
+  public String applyWithFile(String unix, File file) throws Exception {
+  	if (formatter == null) {
+  			}
+  	List<String> groups = groupsZeroed();
+  	Matcher matcher = regex.matcher(unix);
+  	switch (kind) {
+  	case APPLY:
+  		while (matcher.find()) {
+  			// apply the formatter to each group
+  			groups.add(formatter.compute(matcher.group(1), file));
+  		}
+  		// and then assemble the result right away
+  		return assembleGroups(unix);
+  	case PRESERVE:
+  		while (matcher.find()) {
+  			// store whatever is within the open/close tags
+  			groups.add(matcher.group(1));
+  		}
+  		String formatted = formatter.compute(unix, file);
+  		return assembleGroups(formatted);
+  	default:
+  		throw new Error();
+  	}
+  }
 
 		@Override
 		public void close() {
