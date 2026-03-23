@@ -97,17 +97,17 @@ public final class StepHarness extends StepHarnessBase {
 		return expectLintsOf(state, formatter());
 	}
 
-	static StringSelfie expectLintsOf(LintState state, Formatter formatter) {
-		String assertAgainst = state.asStringOneLine(Formatter.NO_FILE_SENTINEL, formatter);
-		String cleaned = assertAgainst.replace("NO_FILE_SENTINEL:", "");
+ static StringSelfie expectLintsOf(LintState state, Formatter formatter) {
+ 	String assertAgainst = state.asStringOneLine(Formatter.NO_FILE_SENTINEL, formatter);
+ 	String cleaned = assertAgainst.replace("NO_FILE_SENTINEL:", " ");
 
-		int numLines = 1;
-		int lineEnding = cleaned.indexOf('\n');
-		while (lineEnding != -1 && numLines < 10) {
-			++numLines;
-			lineEnding = cleaned.indexOf('\n', lineEnding + 1);
-		}
-		String toSnapshot = lineEnding == -1 ? cleaned : (cleaned.substring(0, lineEnding) + "\n(... and more)");
-		return Selfie.expectSelfie(toSnapshot);
-	}
+ 	int numLines = 1;
+ 	int lineEnding = cleaned.indexOf('\n');
+ 	while (lineEnding != -1 && numLines < 10) {
+ 		++numLines;
+ 		lineEnding = cleaned.indexOf('\n', lineEnding + 1);
+ 	}
+ 	String toSnapshot = lineEnding == -1 ? cleaned : (cleaned.substring(0, lineEnding) + "\n(... and more)");
+ 	return Selfie.expectSelfie(toSnapshot);
+ }
 }
