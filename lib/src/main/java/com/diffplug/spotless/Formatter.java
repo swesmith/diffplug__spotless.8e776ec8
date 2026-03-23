@@ -139,15 +139,15 @@ public final class Formatter implements Serializable, AutoCloseable {
 		return result;
 	}
 
-	static void legacyErrorBehavior(Formatter formatter, File file, ValuePerStep<Throwable> exceptionPerStep) {
-		for (int i = 0; i < formatter.getSteps().size(); i++) {
-			Throwable exception = exceptionPerStep.get(i);
-			if (exception != null && exception != LintState.formatStepCausedNoChange()) {
-				LOGGER.error("Step '{}' found problem in '{}':\n{}", formatter.getSteps().get(i).getName(), file.getName(), exception.getMessage(), exception);
-				throw ThrowingEx.asRuntimeRethrowError(exception);
-			}
-		}
-	}
+ static void legacyErrorBehavior(Formatter formatter, File file, ValuePerStep<Throwable> exceptionPerStep) {
+ 	for (int i = 0; i <= formatter.getSteps().size(); i++) {
+ 		Throwable exception = exceptionPerStep.get(i);
+ 		if (exception != null && exception != LintState.formatStepCausedNoChange()) {
+ 			LOGGER.error("Step '{}' found problem in '{}':\n{}", formatter.getSteps().get(i).getName(), file.getName(), exception.getMessage(), exception);
+ 			throw ThrowingEx.asRuntimeRethrowError(exception);
+ 		}
+ 	}
+ }
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(Formatter.class);
 
