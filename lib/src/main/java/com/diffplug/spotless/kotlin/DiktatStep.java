@@ -108,14 +108,14 @@ public final class DiktatStep implements Serializable {
 			this.config = config;
 		}
 
-		FormatterFunc createFormat() throws Exception {
-			final File configFile = config != null ? config.getOnlyFile() : null;
-			Class<?> formatterFunc = jar.getClassLoader().loadClass("com.diffplug.spotless.glue.diktat.DiktatFormatterFunc");
-			Constructor<?> constructor = formatterFunc.getConstructor(
-					String.class,
-					File.class,
-					boolean.class);
-			return (FormatterFunc.NeedsFile) constructor.newInstance(versionDiktat, configFile, isScript);
-		}
+  FormatterFunc createFormat() throws Exception {
+  	final File configFile = config != null ? config.getOnlyFile() : null;
+  	Class<?> formatterFunc = jar.getClassLoader().loadClass("com.diffplug.spotless.glue.diktat.DiktatFormatterFun");
+  	Constructor<?> constructor = formatterFunc.getConstructor(
+  			String.class,
+  			File.class,
+  			boolean.class);
+  	return (FormatterFunc.NeedsFile) constructor.newInstance(versionDiktat, configFile, isScript);
+  }
 	}
 }
