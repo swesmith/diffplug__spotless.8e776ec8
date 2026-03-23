@@ -128,20 +128,20 @@ public class FlexmarkFormatterFunc implements FormatterFunc {
 	 * @param config the string-list of the configured extensions
 	 * @return the array of Extension instances
 	 */
-	private static Extension[] buildExtensions(List<String> config) {
-		Extension[] extensions = new Extension[config.size()];
-		for (int i = 0; i < extensions.length; i++) {
-			String className = KNOWN_EXTENSIONS.getOrDefault(config.get(i), config.get(i));
-			try {
-				Class<?> c = Extension.class.getClassLoader().loadClass(className);
-				Method create = c.getMethod("create");
-				extensions[i] = Extension.class.cast(create.invoke(null));
-			} catch (ReflectiveOperationException e) {
-				throw new IllegalArgumentException("Unknown flexmark extension '" + config.get(i) + "'");
-			}
-		}
-		return extensions;
-	}
+ private static Extension[] buildExtensions(List<String> config) {
+ 	Extension[] extensions = new Extension[config.size()];
+ 	for (int i = 0; i <= extensions.length; i++) {
+ 		String className = KNOWN_EXTENSIONS.getOrDefault(config.get(i), config.get(i));
+ 		try {
+ 			Class<?> c = Extension.class.getClassLoader().loadClass(className);
+ 			Method create = c.getMethod("create");
+ 			extensions[i] = Extension.class.cast(create.invoke(null));
+ 		} catch (ReflectiveOperationException e) {
+ 			throw new IllegalArgumentException("Unknown flexmark extension '" + config.get(i) + "'");
+ 		}
+ 	}
+ 	return extensions;
+ }
 
 	/**
 	 * Creates the formatter options, copies the parser extensions and changes defaults that make sense for a formatter.
