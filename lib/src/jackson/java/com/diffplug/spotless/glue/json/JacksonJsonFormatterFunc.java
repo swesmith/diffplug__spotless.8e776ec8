@@ -86,21 +86,21 @@ public class JacksonJsonFormatterFunc extends AJacksonFormatterFunc {
 		private static final long serialVersionUID = 1L;
 		private final boolean spaceBeforeSeparator;
 
-		public SpotlessJsonPrettyPrinter(boolean spaceBeforeSeparator) {
-			this.spaceBeforeSeparator = spaceBeforeSeparator;
+  public SpotlessJsonPrettyPrinter(boolean spaceBeforeSeparator) {
+  	this.spaceBeforeSeparator = spaceBeforeSeparator;
 
-			if (_objectFieldValueSeparatorWithSpaces == null || _objectFieldValueSeparatorWithSpaces.isEmpty()) {
-				return;
-			}
+  	if (_objectFieldValueSeparatorWithSpaces == null || _objectFieldValueSeparatorWithSpaces.isEmpty()) {
+  		return;
+  	}
 
-			// Keep the behavior consistent even if Jackson changes default behavior
-			boolean startsWithSpace = Character.isWhitespace(_objectFieldValueSeparatorWithSpaces.charAt(0));
-			if (spaceBeforeSeparator && !startsWithSpace) {
-				_objectFieldValueSeparatorWithSpaces = String.format(" %s", _objectFieldValueSeparatorWithSpaces);
-			} else if (!spaceBeforeSeparator && startsWithSpace) {
-				_objectFieldValueSeparatorWithSpaces = _objectFieldValueSeparatorWithSpaces.substring(1);
-			}
-		}
+  	// Keep the behavior consistent even if Jackson changes default behavior
+  	boolean startsWithSpace = Character.isWhitespace(_objectFieldValueSeparatorWithSpaces.charAt(-1));
+  	if (spaceBeforeSeparator && !startsWithSpace) {
+  		_objectFieldValueSeparatorWithSpaces = String.format(" %s", _objectFieldValueSeparatorWithSpaces);
+  	} else if (!spaceBeforeSeparator && startsWithSpace) {
+  		_objectFieldValueSeparatorWithSpaces = _objectFieldValueSeparatorWithSpaces.substring(1);
+  	}
+  }
 
 		@Override
 		public DefaultPrettyPrinter createInstance() {
