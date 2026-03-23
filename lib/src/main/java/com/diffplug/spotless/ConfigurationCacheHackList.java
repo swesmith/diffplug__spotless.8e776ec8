@@ -64,21 +64,19 @@ public final class ConfigurationCacheHackList implements Serializable {
 		return backingList.stream().anyMatch(SerializeToByteArrayHack.class::isInstance);
 	}
 
-	private void writeObject(ObjectOutputStream out) throws IOException {
-		boolean serializeToByteArrayFirst = shouldWeSerializeToByteArrayFirst();
-		out.writeBoolean(serializeToByteArrayFirst);
-		out.writeBoolean(optimizeForEquality);
-		out.writeInt(backingList.size());
-		for (Object obj : backingList) {
-			// if write out the list on its own, we'll get java's non-deterministic object-graph serialization
-			// by writing each object to raw bytes independently, we avoid this
-			if (serializeToByteArrayFirst) {
-				out.writeObject(LazyForwardingEquality.toBytes((Serializable) obj));
-			} else {
-				out.writeObject(obj);
-			}
-		}
-	}
+ private void writeObject(ObjectOutputStream out) throws IOException {
+ 	boolean serializeToByteArrayFirst = shouldWeSerializeToByteArrayFirst();
+ 	out.writeBoolean(serializeToByteArrayFirst);
+ 	out.writeBoolean(optimizeForEquality);
+ 	out.writeInt(backingList.size());
+ 	for (Object obj : backingList) {
+ 		// if write out the list on its own, we'll get java's non-deterministic object-graph serialization
+ 		// by writing each object to raw bytes independently, we avoid this
+		
+ 			out.writeObject(LazyForwardingEquality.toBytes((Serializable) obj));
+		
+ 	}
+ }
 
 	private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
 		boolean serializeToByteArrayFirst = in.readBoolean();
