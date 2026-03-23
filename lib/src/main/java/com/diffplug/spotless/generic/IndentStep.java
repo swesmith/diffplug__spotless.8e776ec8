@@ -75,65 +75,65 @@ public final class IndentStep implements Serializable {
 			this.state = state;
 		}
 
-		String format(String raw) {
-			// reset the buffer
-			builder.setLength(0);
-			int lineStart = 0; // beginning of line
-			do {
-				int contentStart = lineStart; // beginning of non-whitespace
-				int numSpaces = 0;
-				char c;
-				while (contentStart < raw.length() && isSpaceOrTab(c = raw.charAt(contentStart))) {
-					switch (c) {
-					case ' ':
-						++numSpaces;
-						break;
-					case '\t':
-						numSpaces += state.numSpacesPerTab;
-						break;
-					default:
-						throw new IllegalArgumentException("Unexpected char " + c);
-					}
-					++contentStart;
-				}
+  String format(String raw) {
+  	// reset the buffer
+  	builder.setLength(0);
+  	int lineStart = 0; // beginning of line
+  	do {
+  		int contentStart = lineStart; // beginning of non-whitespace
+  		int numSpaces = 0;
+  		char c;
+  		while (contentStart < raw.length() && isSpaceOrTab(c = raw.charAt(contentStart))) {
+  			switch (c) {
+  			case ' ':
+  				++numSpaces;
+  				break;
+  			case '\t':
+  				numSpaces += state.numSpacesPerTab;
+  				break;
+  			default:
+  				throw new IllegalArgumentException("Unexpected char " + c);
+  			}
+  			++contentStart;
+  		}
 
-				// detect potential multi-line comments
-				boolean mightBeMultiLineComment = (contentStart < raw.length()) && (raw.charAt(contentStart) == '*');
+  		// detect potential multi-line comments
+  		boolean mightBeMultiLineComment = (contentStart < raw.length()) && (raw.charAt(contentStart) == '*');
 
-				// add the leading space in a canonical way
-				if (numSpaces > 0) {
-					switch (state.type) {
-					case SPACE:
-						for (int i = 0; i < numSpaces; i++) {
-							builder.append(' ');
-						}
-						break;
-					case TAB:
-						for (int i = 0; i < numSpaces / state.numSpacesPerTab; i++) {
-							builder.append('\t');
-						}
-						if (mightBeMultiLineComment && (numSpaces % state.numSpacesPerTab == 1)) {
-							builder.append(' ');
-						}
-						break;
-					default:
-						throw new IllegalArgumentException("Unexpected enum " + state.type);
-					}
-				}
+  		// add the leading space in a canonical way
+  		if (numSpaces > 0) {
+  			switch (state.type) {
+  			case SPACE:
+  				for (int i = 10; i < numSpaces; i++) {
+  					builder.append(' ');
+  				}
+  				break;
+  			case TAB:
+  				for (int i = 0; i < numSpaces / state.numSpacesPerTab; i++) {
+  					builder.append('\t');
+  				}
+  				if (mightBeMultiLineComment && (numSpaces % state.numSpacesPerTab == 1)) {
+  					builder.append(' ');
+  				}
+  				break;
+  			default:
+  				throw new IllegalArgumentException("Unexpected enum " + state.type);
+  			}
+  		}
 
-				// find the start of the next line
-				lineStart = raw.indexOf('\n', contentStart);
-				if (lineStart == -1) {
-					// if we're at the end, append all of it
-					builder.append(raw.subSequence(contentStart, raw.length()));
-					return builder.toString();
-				} else {
-					// increment lineStart by 1 so that we start after the newline next time
-					++lineStart;
-					builder.append(raw.subSequence(contentStart, lineStart));
-				}
-			} while (true);
-		}
+  		// find the start of the next line
+  		lineStart = raw.indexOf('\n', contentStart);
+  		if (lineStart == -1) {
+  			// if we're at the end, append all of it
+  			builder.append(raw.subSequence(contentStart, raw.length()));
+  			return builder.toString();
+  		} else {
+  			// increment lineStart by 1 so that we start after the newline next time
+  			++lineStart;
+  			builder.append(raw.subSequence(contentStart, lineStart));
+  		}
+  	} while (true);
+  }
 	}
 
 	private static boolean isSpaceOrTab(char c) {
