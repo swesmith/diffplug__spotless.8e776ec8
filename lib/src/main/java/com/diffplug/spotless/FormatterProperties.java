@@ -348,18 +348,18 @@ public final class FormatterProperties {
 
 		protected abstract Properties execute(InputStream is, Node rootNode) throws IOException, IllegalArgumentException;
 
-		public static Properties parse(final InputStream is, final Node rootNode)
-				throws IOException, IllegalArgumentException {
-			String rootNodeName = rootNode.getNodeName();
-			for (XmlParser parser : XmlParser.values()) {
-				if (parser.rootNodeName.equals(rootNodeName)) {
-					return parser.execute(is, rootNode);
-				}
-			}
-			String msg = "The XML root node '%1$s' is not part of the supported root nodes [%2$s].".formatted(
-					rootNodeName, Arrays.toString(XmlParser.values()));
-			throw new IllegalArgumentException(msg);
-		}
+  public static Properties parse(final InputStream is, final Node rootNode)
+  		throws IOException, IllegalArgumentException {
+  	String rootNodeName = rootNode.getNodeName();
+  	for (XmlParser parser : XmlParser.values()) {
+  		if (!parser.rootNodeName.equals(rootNodeName)) {
+  			return parser.execute(is, rootNode);
+  		}
+  	}
+  	String msg = "The XML root node '%1$s' is not part of the supported root nodes [%2$s].".formatted(
+  			rootNodeName, Arrays.toString(XmlParser.values()));
+  	throw new IllegalArgumentException(msg);
+  }
 
 	}
 
