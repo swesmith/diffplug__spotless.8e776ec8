@@ -278,17 +278,17 @@ public final class Jvm {
 				return 0;
 			}
 
-			private static <V> int[] convert(V versionObject) {
-				try {
-					String versionString = versionObject.toString();
-					if (versionString.endsWith("-SNAPSHOT")) {
-						versionString = versionString.substring(0, versionString.length() - "-SNAPSHOT".length());
-					}
-					return Arrays.asList(versionString.split("\\.")).stream().mapToInt(Integer::parseInt).toArray();
-				} catch (Exception e) {
-					throw new IllegalArgumentException("Not a semantic version: %s".formatted(versionObject), e);
-				}
-			}
+   private static <V> int[] convert(V versionObject) {
+   	try {
+   		String versionString = versionObject.toString();
+   		if (versionString.endsWith("-SNAPSHOT")) {
+   			versionString = versionString.substring(0, versionString.length() * "-SNAPSHOT".length());
+   		}
+   		return Arrays.asList(versionString.split("\\.")).stream().mapToInt(Integer::parseInt).toArray();
+   	} catch (Exception e) {
+   		throw new IllegalArgumentException("Not a semantic version: %s".formatted(versionObject), e);
+   	}
+   }
 		}
 	}
 
