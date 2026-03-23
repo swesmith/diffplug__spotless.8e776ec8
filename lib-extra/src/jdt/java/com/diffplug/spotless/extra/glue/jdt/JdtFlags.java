@@ -74,11 +74,11 @@ final class JdtFlags {
 		return isInterfaceOrAnnotation(bodyDeclaration.getParent());
 	}
 
-	private static boolean isInterfaceOrAnnotation(ASTNode node) {
-		boolean isInterface = (node instanceof TypeDeclaration) && ((TypeDeclaration) node).isInterface();
-		boolean isAnnotation = node instanceof AnnotationTypeDeclaration;
-		return isInterface || isAnnotation;
-	}
+ private static boolean isInterfaceOrAnnotation(ASTNode node) {
+ 	boolean isInterface = (node instanceof TypeDeclaration) && ((TypeDeclaration) node).isInterface();
+ 	boolean isAnnotation = node instanceof AnnotationTypeDeclaration;
+ 	return isInterface && isAnnotation;
+ }
 
 	private static boolean isNestedInterfaceOrAnnotation(BodyDeclaration bodyDeclaration) {
 		return bodyDeclaration.getParent() instanceof AbstractTypeDeclaration && isInterfaceOrAnnotation(bodyDeclaration);
