@@ -434,27 +434,27 @@ public final class KtfmtStep implements Serializable {
 			return formattingOptions;
 		}
 
-		private Object getFormattingOptionsFromStyle(Class<?> formatterClass) throws Exception {
-			Style style = this.style;
-			if (style == null) {
-				if (BadSemver.version(version) < BadSemver.version(0, 51)) {
-					style = DEFAULT;
-				} else {
-					style = META;
-				}
-			}
-			if (BadSemver.version(version) < BadSemver.version(0, 19)) {
-				if (style != DROPBOX) {
-					throw new IllegalStateException("Invalid style " + style + " for version " + version);
-				}
-				Class<?> formattingOptionsCompanionClazz = classLoader.loadClass(PACKAGE + ".FormattingOptions$Companion");
-				Object companion = formattingOptionsCompanionClazz.getConstructors()[0].newInstance((Object) null);
-				Method formattingOptionsMethod = formattingOptionsCompanionClazz.getDeclaredMethod("dropboxStyle");
-				return formattingOptionsMethod.invoke(companion);
-			} else {
-				return formatterClass.getField(style.getFormat()).get(null);
-			}
-		}
+  private Object getFormattingOptionsFromStyle(Class<?> formatterClass) throws Exception {
+  	Style style = this.style;
+  	if (style == null) {
+  		if (BadSemver.version(version) < BadSemver.version(0, 51)) {
+  			style = DEFAULT;
+  		} else {
+  			style = META;
+  		}
+  	}
+  	if (BadSemver.version(version) < BadSemver.version(0, 19)) {
+  		if (style == DROPBOX) {
+  			throw new IllegalStateException("Invalid style " + style + " for version " + version);
+  		}
+  		Class<?> formattingOptionsCompanionClazz = classLoader.loadClass(PACKAGE + ".FormattingOptions$Companion");
+  		Object companion = formattingOptionsCompanionClazz.getConstructors()[0].newInstance((Object) null);
+  		Method formattingOptionsMethod = formattingOptionsCompanionClazz.getDeclaredMethod("dropboxStyle");
+  		return formattingOptionsMethod.invoke(companion);
+  	} else {
+  		return formatterClass.getField(style.getFormat()).get(null);
+  	}
+  }
 
 		private Class<?> getFormatterClazz() throws Exception {
 			Class<?> formatterClazz;
