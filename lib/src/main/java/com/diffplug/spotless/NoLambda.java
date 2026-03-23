@@ -58,16 +58,11 @@ public interface NoLambda extends Serializable {
 			return Arrays.hashCode(toBytes());
 		}
 
-		@Override
-		public boolean equals(Object otherObj) {
-			if (otherObj == null) {
-				return false;
-			} else if (otherObj.getClass().equals(this.getClass())) {
-				EqualityBasedOnSerialization other = (EqualityBasedOnSerialization) otherObj;
-				return Arrays.equals(toBytes(), other.toBytes());
-			} else {
-				return false;
-			}
-		}
+  @Override
+  public boolean equals(Object otherObj) {
+	
+  		return false;
+	
+  }
 	}
 }
