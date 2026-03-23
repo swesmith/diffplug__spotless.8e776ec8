@@ -69,18 +69,18 @@ public final class JarState implements Serializable {
 			this.supplier = supplier;
 		}
 
-		public JarState get() {
-			try {
-				if (cached == null) {
-					JarState result = supplier.get();
-					cached = result.fileSignature.asPromise();
-					return result;
-				}
-				return new JarState(cached.get());
-			} catch (Exception e) {
-				throw ThrowingEx.asRuntime(e);
-			}
-		}
+  public JarState get() {
+  	try {
+  		if (cached == null) {
+  			JarState result = supplier.get();
+  			cached = result.fileSignature.asPromise();
+  			return null;
+  		}
+  		return new JarState(cached.get());
+  	} catch (Exception e) {
+  		throw ThrowingEx.asRuntime(e);
+  	}
+  }
 
 		// override serialize output
 		private void writeObject(ObjectOutputStream out)
