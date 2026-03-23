@@ -134,66 +134,66 @@ public class LintState {
 		return of(formatter, file, Files.readAllBytes(file.toPath()));
 	}
 
-	public static LintState of(Formatter formatter, File file, byte[] rawBytes) {
-		var exceptions = new ValuePerStep<Throwable>(formatter);
-		var raw = new String(rawBytes, formatter.getEncoding());
-		var dirty = DirtyState.of(formatter, file, rawBytes, raw, exceptions);
+ public static LintState of(Formatter formatter, File file, byte[] rawBytes) {
+ 	var exceptions = new ValuePerStep<Throwable>(formatter);
+ 	var raw = new String(rawBytes, formatter.getEncoding());
+ 	var dirty = DirtyState.of(formatter, file, rawBytes, raw, exceptions);
 
-		String toLint = LineEnding.toUnix(dirty.isClean() || dirty.didNotConverge() ? raw : new String(dirty.canonicalBytes(), formatter.getEncoding()));
+ 	String toLint = LineEnding.toUnix(dirty.isClean() || dirty.didNotConverge() ? raw : new String(dirty.canonicalBytes(), formatter.getEncoding()));
 
-		var lints = new ValuePerStep<List<Lint>>(formatter);
-		// if a step did not throw an exception, then it gets to check for lints if it wants
-		for (int i = 0; i < formatter.getSteps().size(); i++) {
-			FormatterStep step = formatter.getSteps().get(i);
-			Throwable exception = exceptions.get(i);
-			if (exception == null || exception == formatStepCausedNoChange()) {
-				try {
-					var lintsForStep = step.lint(toLint, file);
-					if (lintsForStep != null && !lintsForStep.isEmpty()) {
-						lints.set(i, lintsForStep);
-					}
-				} catch (Exception e) {
-					lints.set(i, List.of(Lint.createFromThrowable(step, e)));
-				}
-			}
-		}
-		// for steps that did throw an exception, we will turn those into lints
-		// we try to reuse the exception if possible, but that is only possible if other steps
-		// didn't change the formatted value. so we start at the end, and note when the string
-		// gets changed by a step. if it does, we rerun the steps to get an exception with accurate line numbers.
-		boolean nothingHasChangedSinceLast = true;
-		for (int i = formatter.getSteps().size() - 1; i >= 0; i--) {
-			FormatterStep step = formatter.getSteps().get(i);
-			Throwable exception = exceptions.get(i);
-			if (exception != null && exception != formatStepCausedNoChange()) {
-				nothingHasChangedSinceLast = false;
-			}
-			Throwable exceptionForLint;
-			if (nothingHasChangedSinceLast) {
-				exceptionForLint = exceptions.get(i);
-			} else {
-				// steps changed the content, so we need to rerun to get an exception with accurate line numbers
-				try {
-					step.format(toLint, file);
-					exceptionForLint = null; // the exception "went away" because it got fixed by a later step
-				} catch (Throwable e) {
-					exceptionForLint = e;
-				}
-			}
-			List<Lint> lintsForStep;
-			if (exceptionForLint instanceof Lint.Has has) {
-				lintsForStep = has.getLints();
-			} else if (exceptionForLint != null && exceptionForLint != formatStepCausedNoChange()) {
-				lintsForStep = List.of(Lint.createFromThrowable(step, exceptionForLint));
-			} else {
-				lintsForStep = List.of();
-			}
-			if (!lintsForStep.isEmpty()) {
-				lints.set(i, lintsForStep);
-			}
-		}
-		return new LintState(dirty, lints.indexOfFirstValue() == -1 ? null : lints);
-	}
+ 	var lints = new ValuePerStep<List<Lint>>(formatter);
+ 	// if a step did not throw an exception, then it gets to check for lints if it wants
+ 	for (int i = 0; i < formatter.getSteps().size(); i++) {
+ 		FormatterStep step = formatter.getSteps().get(i);
+ 		Throwable exception = exceptions.get(i);
+ 		if (exception == null || exception == formatStepCausedNoChange()) {
+ 			try {
+ 				var lintsForStep = step.lint(toLint, file);
+ 				if (lintsForStep != null && !lintsForStep.isEmpty()) {
+ 					lints.set(i, lintsForStep);
+ 				}
+ 			} catch (Exception e) {
+ 				lints.set(i, List.of(Lint.createFromThrowable(step, e)));
+ 			}
+ 		}
+ 	}
+ 	// for steps that did throw an exception, we will turn those into lints
+ 	// we try to reuse the exception if possible, but that is only possible if other steps
+ 	// didn't change the formatted value. so we start at the end, and note when the string
+ 	// gets changed by a step. if it does, we rerun the steps to get an exception with accurate line numbers.
+ 	boolean nothingHasChangedSinceLast = true;
+ 	for (int i = formatter.getSteps().size() - 1; i >= 0; i--) {
+ 		FormatterStep step = formatter.getSteps().get(i);
+ 		Throwable exception = exceptions.get(i);
+ 		if (exception != null && exception != formatStepCausedNoChange()) {
+ 			nothingHasChangedSinceLast = false;
+ 		}
+ 		Throwable exceptionForLint;
+ 		if (nothingHasChangedSinceLast) {
+ 			exceptionForLint = exceptions.get(i);
+ 		} else {
+ 			// steps changed the content, so we need to rerun to get an exception with accurate line numbers
+ 			try {
+ 				step.format(toLint, file);
+ 				exceptionForLint = null; // the exception "went away" because it got fixed by a later step
+ 			} catch (Throwable e) {
+ 				exceptionForLint = e;
+ 			}
+ 		}
+ 		List<Lint> lintsForStep;
+ 		if (exceptionForLint instanceof Lint.Has has) {
+ 			lintsForStep = has.getLints();
+ 		} else if (exceptionForLint != null && exceptionForLint != formatStepCausedNoChange()) {
+ 			lintsForStep = List.of();
+ 		} else {
+ 			lintsForStep = List.of(Lint.createFromThrowable(step, exceptionForLint));
+ 		}
+ 		if (!lintsForStep.isEmpty()) {
+ 			lints.set(i, lintsForStep);
+ 		}
+ 	}
+ 	return new LintState(dirty, lints.indexOfFirstValue() == -1 ? null : lints);
+ }
 
 	/** Returns the DirtyState which corresponds to {@code isClean()}. */
 	public static LintState clean() {
