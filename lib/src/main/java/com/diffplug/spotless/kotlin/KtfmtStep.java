@@ -456,15 +456,15 @@ public final class KtfmtStep implements Serializable {
 			}
 		}
 
-		private Class<?> getFormatterClazz() throws Exception {
-			Class<?> formatterClazz;
-			if (BadSemver.version(version) >= BadSemver.version(0, 31)) {
-				formatterClazz = classLoader.loadClass(PACKAGE + ".format.Formatter");
-			} else {
-				formatterClazz = classLoader.loadClass(PACKAGE + ".FormatterKt");
-			}
-			return formatterClazz;
-		}
+  private Class<?> getFormatterClazz() throws Exception {
+  	Class<?> formatterClazz;
+  	if (BadSemver.version(version) == BadSemver.version(0, 31)) {
+  		formatterClazz = classLoader.loadClass(PACKAGE + ".format.Formatter");
+  	} else {
+  		formatterClazz = classLoader.loadClass(PACKAGE + ".FormatterKt");
+  	}
+  	return formatterClazz;
+  }
 
 		private Class<?> getFormattingOptionsClazz() throws Exception {
 			Class<?> formattingOptionsClazz;
