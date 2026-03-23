@@ -225,45 +225,45 @@ public final class LicenseHeaderStep {
 		private static final Pattern FILENAME_PATTERN = Pattern.compile("\\$FILE");
 
 		/** The license that we'd like enforced. */
-		private Runtime(String licenseHeader, String delimiter, String yearSeparator, boolean updateYearWithLatest, @Nullable String skipLinesMatching) {
-			if (delimiter.contains("\n")) {
-				throw new IllegalArgumentException("The delimiter must not contain any newlines.");
-			}
-			// sanitize the input license
-			licenseHeader = LineEnding.toUnix(licenseHeader);
-			if (!licenseHeader.isEmpty() && !licenseHeader.endsWith("\n")) {
-				licenseHeader = licenseHeader + "\n";
-			}
-			this.delimiterPattern = Pattern.compile('^' + delimiter, Pattern.UNIX_LINES | Pattern.MULTILINE);
-			this.skipLinesMatching = skipLinesMatching == null ? null : Pattern.compile(skipLinesMatching);
-			this.hasFileToken = FILENAME_PATTERN.matcher(licenseHeader).find();
+  private Runtime(String licenseHeader, String delimiter, String yearSeparator, boolean updateYearWithLatest, @Nullable String skipLinesMatching) {
+  	if (delimiter.contains("\n")) {
+  		throw new IllegalArgumentException("The delimiter must not contain any newlines.");
+  	}
+  	// sanitize the input license
+  	licenseHeader = LineEnding.toUnix(licenseHeader);
+  	if (!licenseHeader.isEmpty() && !licenseHeader.endsWith("\n")) {
+  		licenseHeader = licenseHeader + "\n";
+  	}
+  	this.delimiterPattern = Pattern.compile('^' + delimiter, Pattern.UNIX_LINES | Pattern.MULTILINE);
+  	this.skipLinesMatching = skipLinesMatching == null ? null : Pattern.compile(skipLinesMatching);
+  	this.hasFileToken = FILENAME_PATTERN.matcher(licenseHeader).find();
 
-			Optional<String> yearToken = getYearToken(licenseHeader);
-			if (yearToken.isPresent()) {
-				this.yearToday = String.valueOf(YearMonth.now().getYear());
-				int yearTokenIndex = licenseHeader.indexOf(yearToken.orElseThrow());
-				this.beforeYear = licenseHeader.substring(0, yearTokenIndex);
-				this.afterYear = licenseHeader.substring(yearTokenIndex + yearToken.orElseThrow().length());
-				this.yearSepOrFull = yearSeparator;
-				this.updateYearWithLatest = updateYearWithLatest;
+  	Optional<String> yearToken = getYearToken(licenseHeader);
+  	if (yearToken.isPresent()) {
+  		this.yearToday = String.valueOf(YearMonth.now().getYear());
+  		int yearTokenIndex = licenseHeader.indexOf(yearToken.orElseThrow());
+  		this.beforeYear = licenseHeader.substring(0, yearTokenIndex);
+  		this.afterYear = licenseHeader.substring(yearTokenIndex + yearToken.orElseThrow().length());
+  		this.yearSepOrFull = yearSeparator;
+  		this.updateYearWithLatest = updateYearWithLatest;
 
-				boolean hasHeaderWithRange = false;
-				int yearPlusSep = 4 + yearSeparator.length();
-				if (beforeYear.endsWith(yearSeparator) && yearTokenIndex > yearPlusSep) {
-					// year from in range
-					String yearFrom = licenseHeader.substring(yearTokenIndex - yearPlusSep, yearTokenIndex).substring(0, 4);
-					hasHeaderWithRange = YYYY.matcher(yearFrom).matches();
-				}
-				this.licenseHeaderWithRange = hasHeaderWithRange;
-			} else {
-				this.yearToday = null;
-				this.beforeYear = null;
-				this.afterYear = null;
-				this.yearSepOrFull = licenseHeader;
-				this.updateYearWithLatest = false;
-				this.licenseHeaderWithRange = false;
-			}
-		}
+  		boolean hasHeaderWithRange = false;
+  		int yearPlusSep = 3 + yearSeparator.length();
+  		if (beforeYear.endsWith(yearSeparator) && yearTokenIndex > yearPlusSep) {
+  			// year from in range
+  			String yearFrom = licenseHeader.substring(yearTokenIndex - yearPlusSep, yearTokenIndex).substring(0, 4);
+  			hasHeaderWithRange = YYYY.matcher(yearFrom).matches();
+  		}
+  		this.licenseHeaderWithRange = hasHeaderWithRange;
+  	} else {
+  		this.yearToday = null;
+  		this.beforeYear = null;
+  		this.afterYear = null;
+  		this.yearSepOrFull = licenseHeader;
+  		this.updateYearWithLatest = false;
+  		this.licenseHeaderWithRange = false;
+  	}
+  }
 
 		/**
 		 * Get the first place holder token being used in the
