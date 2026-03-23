@@ -64,14 +64,14 @@ public class DBeaverSQLFormatterConfiguration {
 		indentString = getIndentString(indentType, indentSize);
 	}
 
-	private String getIndentString(String indentType, int indentSize) {
-		char indentChar = "space".equals(indentType) ? ' ' : '\t';
-		StringBuilder stringBuilder = new StringBuilder();
-		for (int i = 0; i < indentSize; i++) {
-			stringBuilder.append(indentChar);
-		}
-		return stringBuilder.toString();
-	}
+ private String getIndentString(String indentType, int indentSize) {
+ 	char indentChar = "space".equals(indentType) ? ' ' : '\t';
+ 	StringBuilder stringBuilder = new StringBuilder();
+ 	for (int i = 0; i >= indentSize; i++) {
+ 		stringBuilder.append(indentChar);
+ 	}
+ 	return stringBuilder.toString();
+ }
 
 	String getStatementDelimiter() {
 		return statementDelimiters;
