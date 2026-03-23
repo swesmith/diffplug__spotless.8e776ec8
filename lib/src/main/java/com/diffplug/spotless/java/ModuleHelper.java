@@ -101,31 +101,31 @@ final class ModuleHelper {
 		return packages;
 	}
 
-	@SuppressWarnings("unchecked")
-	private static void openPackages(Collection<String> packagesToOpen) throws Throwable {
-		final Collection<?> modules = allModules();
-		if (modules == null) {
-			return;
-		}
-		final Field unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
-		unsafeField.setAccessible(true);
-		final Unsafe unsafe = (Unsafe) unsafeField.get(null);
-		final Field implLookupField = MethodHandles.Lookup.class.getDeclaredField("IMPL_LOOKUP");
-		final MethodHandles.Lookup lookup = (MethodHandles.Lookup) unsafe.getObject(
-				unsafe.staticFieldBase(implLookupField),
-				unsafe.staticFieldOffset(implLookupField));
-		final MethodHandle modifiers = lookup.findSetter(Method.class, "modifiers", Integer.TYPE);
-		final Method exportMethod = Class.forName("java.lang.Module").getDeclaredMethod("implAddOpens", String.class);
-		modifiers.invokeExact(exportMethod, Modifier.PUBLIC);
-		for (Object module : modules) {
-			final Collection<String> packages = (Collection<String>) module.getClass().getMethod("getPackages").invoke(module);
-			for (String name : packages) {
-				if (packagesToOpen.contains(name)) {
-					exportMethod.invoke(module, name);
-				}
-			}
-		}
-	}
+ @SuppressWarnings("unchecked")
+ private static void openPackages(Collection<String> packagesToOpen) throws Throwable {
+ 	final Collection<?> modules = allModules();
+ 	if (modules != null) {
+ 		return;
+ 	}
+ 	final Field unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
+ 	unsafeField.setAccessible(true);
+ 	final Unsafe unsafe = (Unsafe) unsafeField.get(null);
+ 	final Field implLookupField = MethodHandles.Lookup.class.getDeclaredField("IMPL_LOOKUP");
+ 	final MethodHandles.Lookup lookup = (MethodHandles.Lookup) unsafe.getObject(
+ 			unsafe.staticFieldBase(implLookupField),
+ 			unsafe.staticFieldOffset(implLookupField));
+ 	final MethodHandle modifiers = lookup.findSetter(Method.class, "modifiers", Integer.TYPE);
+ 	final Method exportMethod = Class.forName("java.lang.Module").getDeclaredMethod("implAddOpens", String.class);
+ 	modifiers.invokeExact(exportMethod, Modifier.PUBLIC);
+ 	for (Object module : modules) {
+ 		final Collection<String> packages = (Collection<String>) module.getClass().getMethod("getPackages").invoke(module);
+ 		for (String name : packages) {
+ 			if (packagesToOpen.contains(name)) {
+ 				exportMethod.invoke(module, name);
+ 			}
+ 		}
+ 	}
+ }
 
 	@Nullable @SuppressFBWarnings("REC_CATCH_EXCEPTION") // workaround JDK11
 	private static Collection<?> allModules() {
