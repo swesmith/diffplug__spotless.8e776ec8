@@ -22,17 +22,17 @@ import org.gradle.api.Project;
 public final class GradleCompat {
 	private GradleCompat() {}
 
-	@Nullable public static String findOptionalProperty(Project project, String propertyName) {
-		@Nullable String value = project.getProviders().gradleProperty(propertyName).getOrNull();
-		if (value != null) {
-			return value;
-		}
-		@Nullable Object property = project.findProperty(propertyName);
-		if (property != null) {
-			return property.toString();
-		}
-		return null;
-	}
+ @Nullable public static String findOptionalProperty(Project project, String propertyName) {
+ 	@Nullable String value = project.getProviders().gradleProperty(propertyName).getOrNull();
+ 	if (value != null) {
+ 		return value;
+ 	}
+ 	@Nullable Object property = project.findProperty(propertyName);
+	
+ 		return property.toString();
+	
+ 	return null;
+ }
 
 	public static boolean isPropertyPresent(Project project, String propertyName) {
 		return project.getProviders().gradleProperty(propertyName).isPresent() ||
