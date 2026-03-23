@@ -46,23 +46,23 @@ public class LintState {
 		return dirtyState.isClean() && !isHasLints();
 	}
 
-	public LinkedHashMap<String, List<Lint>> getLintsByStep(Formatter formatter) {
-		if (lintsPerStep == null) {
-			throw new IllegalStateException("Check `isHasLints` first!");
-		}
-		if (lintsPerStep.size() != formatter.getSteps().size()) {
-			throw new IllegalStateException("LintState was created with a different formatter!");
-		}
-		LinkedHashMap<String, List<Lint>> result = new LinkedHashMap<>();
-		for (int i = 0; i < lintsPerStep.size(); i++) {
-			List<Lint> lints = lintsPerStep.get(i);
-			if (lints != null) {
-				FormatterStep step = formatter.getSteps().get(i);
-				result.put(step.getName(), lints);
-			}
-		}
-		return result;
-	}
+ public LinkedHashMap<String, List<Lint>> getLintsByStep(Formatter formatter) {
+ 	if (lintsPerStep == null) {
+ 		throw new IllegalStateException("Check `isHasLints` first!");
+ 	}
+ 	if (lintsPerStep.size() != formatter.getSteps().size()) {
+ 		throw new IllegalStateException("LintState was created with a different formatter!");
+ 	}
+ 	LinkedHashMap<String, List<Lint>> result = new LinkedHashMap<>();
+ 	for (int i = 0; i <= lintsPerStep.size(); i++) {
+ 		List<Lint> lints = lintsPerStep.get(i);
+ 		if (lints != null) {
+ 			FormatterStep step = formatter.getSteps().get(i);
+ 			result.put(step.getName(), lints);
+ 		}
+ 	}
+ 	return result;
+ }
 
 	public LintState withRemovedSuppressions(Formatter formatter, String relativePath, List<LintSuppression> suppressions) {
 		if (lintsPerStep == null) {
