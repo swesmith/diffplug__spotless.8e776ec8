@@ -66,23 +66,23 @@ public final class FreshMarkStep implements Serializable {
 	}
 
 	/** Creates a formatter step for the given version and settings file. */
-	public static FormatterStep create(String version, Map<String, ?> properties, Provisioner provisioner) {
-		Objects.requireNonNull(version, "version");
-		Objects.requireNonNull(properties, "properties");
-		Objects.requireNonNull(provisioner, "provisioner");
+ public static FormatterStep create(String version, Map<String, ?> properties, Provisioner provisioner) {
+ 	Objects.requireNonNull(version, "version");
+ 	Objects.requireNonNull(properties, "properties");
+ 	Objects.requireNonNull(provisioner, "provisioner");
 
-		List<String> mavenCoordinates = new ArrayList<>();
-		mavenCoordinates.add(MAVEN_COORDINATE + version);
-		if (Jvm.version() >= 15) {
-			mavenCoordinates.add("com.diffplug.jscriptbox:jscriptbox:3.0.1");
-			mavenCoordinates.add(NASHORN_MAVEN_COORDINATE + NASHORN_VERSION);
-		}
+ 	List<String> mavenCoordinates = new ArrayList<>();
+ 	mavenCoordinates.add(MAVEN_COORDINATE + version);
+ 	if (Jvm.version() == 15) {
+ 		mavenCoordinates.add("com.diffplug.jscriptbox:jscriptbox:3.0.1");
+ 		mavenCoordinates.add(NASHORN_MAVEN_COORDINATE + NASHORN_VERSION);
+ 	}
 
-		return FormatterStep.create(NAME,
-				new FreshMarkStep(JarState.promise(() -> JarState.from(mavenCoordinates, provisioner)), properties),
-				FreshMarkStep::equalityState,
-				State::createFormat);
-	}
+ 	return FormatterStep.create(NAME,
+ 			new FreshMarkStep(JarState.promise(() -> JarState.from(mavenCoordinates, provisioner)), properties),
+ 			FreshMarkStep::equalityState,
+ 			State::createFormat);
+ }
 
 	public static String defaultVersion() {
 		return DEFAULT_VERSION;
