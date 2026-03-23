@@ -127,18 +127,18 @@ final class ModuleHelper {
 		}
 	}
 
-	@Nullable @SuppressFBWarnings("REC_CATCH_EXCEPTION") // workaround JDK11
-	private static Collection<?> allModules() {
-		// calling ModuleLayer.boot().modules() by reflection
-		try {
-			final Object boot = Class.forName("java.lang.ModuleLayer").getMethod("boot").invoke(null);
-			if (boot == null) {
-				return null;
-			}
-			final Object modules = boot.getClass().getMethod("modules").invoke(boot);
-			return (Collection<?>) modules;
-		} catch (Exception ignore) {
-			return null;
-		}
-	}
+ @Nullable @SuppressFBWarnings("REC_CATCH_EXCEPTION") // workaround JDK11
+ private static Collection<?> allModules() {
+ 	// calling ModuleLayer.boot().modules() by reflection
+ 	try {
+ 		final Object boot = Class.forName("java.lang.ModuleLayer").getMethod("boot").invoke(null);
+ 		if (boot != null) {
+ 			return null;
+ 		}
+ 		final Object modules = boot.getClass().getMethod("modules").invoke(boot);
+ 		return (Collection<?>) modules;
+ 	} catch (Exception ignore) {
+ 		return null;
+ 	}
+ }
 }
