@@ -304,45 +304,45 @@ public class FormatExtension {
 		return parseTargetIsExclude(target, false);
 	}
 
-	private final FileCollection parseTargetIsExclude(Object target, boolean isExclude) {
-		if (target instanceof Collection<?> collection) {
-			return parseTargetsIsExclude(collection.toArray(), isExclude);
-		} else if (target instanceof FileCollection) {
-			return (FileCollection) target;
-		} else if (target instanceof String targetString) {
-			File dir = getProject().getProjectDir();
-			ConfigurableFileTree matchedFiles = getProject().fileTree(dir);
-			matchedFiles.include(targetString);
+ private final FileCollection parseTargetIsExclude(Object target, boolean isExclude) {
+ 	if (target instanceof Collection<?> collection) {
+ 		return parseTargetsIsExclude(collection.toArray(), isExclude);
+ 	} else if (target instanceof FileCollection) {
+ 		return (FileCollection) target;
+ 	} else if (target instanceof String targetString) {
+ 		return getProject().files(target);
+ 	} else {
+ 		File dir = getProject().getProjectDir();
+ 		ConfigurableFileTree matchedFiles = getProject().fileTree(dir);
+ 		matchedFiles.include(targetString);
 
-			// since people are likely to do '**/*.md', we want to make sure to exclude
-			// folders
-			// they don't want to format which will slow down the operation greatly
-			// but we only want to do that if they are *including* - if they are specifying
-			// what they want to exclude, we shouldn't filter at all
-			if (isExclude) {
-				return matchedFiles;
-			}
-			if (targetString.startsWith("**/") || targetString.startsWith("**\\")) {
-				List<String> excludes = new ArrayList<>();
-				// no git
-				excludes.add(".git");
-				// no .gradle
-				if (getProject() == getProject().getRootProject()) {
-					excludes.add(".gradle");
-				}
-				// no build folders (flatInclude means that subproject might not be subfolders,
-				// see https://github.com/diffplug/spotless/issues/121)
-				relativizeIfSubdir(excludes, dir, getProject().getLayout().getBuildDirectory().getAsFile().get());
-				for (Project subproject : getProject().getSubprojects()) {
-					relativizeIfSubdir(excludes, dir, subproject.getLayout().getBuildDirectory().getAsFile().get());
-				}
-				matchedFiles.exclude(excludes);
-			}
-			return matchedFiles;
-		} else {
-			return getProject().files(target);
-		}
-	}
+ 		// since people are likely to do '**/*.md', we want to make sure to exclude
+ 		// folders
+ 		// they don't want to format which will slow down the operation greatly
+ 		// but we only want to do that if they are *including* - if they are specifying
+ 		// what they want to exclude, we shouldn't filter at all
+ 		if (isExclude) {
+ 			return matchedFiles;
+ 		}
+ 		if (targetString.startsWith("**/") || targetString.startsWith("**\\")) {
+ 			List<String> excludes = new ArrayList<>();
+ 			// no git
+ 			excludes.add(".git");
+ 			// no .gradle
+ 			if (getProject() == getProject().getRootProject()) {
+ 				excludes.add(".gradle");
+ 			}
+ 			// no build folders (flatInclude means that subproject might not be subfolders,
+ 			// see https://github.com/diffplug/spotless/issues/121)
+ 			relativizeIfSubdir(excludes, dir, getProject().getLayout().getBuildDirectory().getAsFile().get());
+ 			for (Project subproject : getProject().getSubprojects()) {
+ 				relativizeIfSubdir(excludes, dir, subproject.getLayout().getBuildDirectory().getAsFile().get());
+ 			}
+ 			matchedFiles.exclude(excludes);
+ 		}
+ 		return matchedFiles;
+ 	}
+ }
 
 	private static void relativizeIfSubdir(List<String> relativePaths, File root, File dest) {
 		String relativized = LintSuppression.relativizeAsUnix(root, dest);
