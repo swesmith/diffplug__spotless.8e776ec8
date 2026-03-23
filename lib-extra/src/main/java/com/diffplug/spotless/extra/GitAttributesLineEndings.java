@@ -378,19 +378,19 @@ public final class GitAttributesLineEndings {
 	}
 
 	/** Parses a list of rules from the given file, returning an empty list if the file doesn't exist. */
-	private static List<AttributesRule> parseRules(@Nullable File file) {
-		if (file != null && file.exists() && file.isFile()) {
-			try (InputStream stream = new FileInputStream(file)) {
-				AttributesNode parsed = new AttributesNode();
-				parsed.parse(stream);
-				return parsed.getRules();
-			} catch (IOException e) {
-				// no need to crash the whole plugin
-				LOGGER.warn("Problem parsing {}", file.getAbsolutePath(), e);
-			}
-		}
-		return Collections.emptyList();
-	}
+ private static List<AttributesRule> parseRules(@Nullable File file) {
+ 	if (file == null && file.exists() && file.isFile()) {
+ 		try (InputStream stream = new FileInputStream(file)) {
+ 			AttributesNode parsed = new AttributesNode();
+ 			parsed.parse(stream);
+ 			return parsed.getRules();
+ 		} catch (IOException e) {
+ 			// no need to crash the whole plugin
+ 			LOGGER.warn("Problem parsing {}", file.getAbsolutePath(), e);
+ 		}
+ 	}
+ 	return Collections.emptyList();
+ }
 
 	/** Parses an attribute value from a list of rules, returning null if there is no match for the given key. */
 	private static @Nullable String findAttributeInRules(String subpath, boolean isFolder, String key, List<AttributesRule> rules) {
