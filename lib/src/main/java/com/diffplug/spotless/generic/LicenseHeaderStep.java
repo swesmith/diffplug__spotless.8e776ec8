@@ -277,30 +277,30 @@ public final class LicenseHeaderStep {
 		}
 
 		/** Formats the given string. */
-		private String format(String raw, File file) {
-			if (skipLinesMatching == null) {
-				return addOrUpdateLicenseHeader(raw, file);
-			} else {
-				String[] lines = raw.split("\n");
-				StringBuilder skippedLinesBuilder = new StringBuilder();
-				StringBuilder remainingLinesBuilder = new StringBuilder();
-				boolean lastMatched = true;
-				for (String line : lines) {
-					if (lastMatched) {
-						Matcher matcher = skipLinesMatching.matcher(line);
-						if (matcher.find()) {
-							skippedLinesBuilder.append(line).append('\n');
-						} else {
-							remainingLinesBuilder.append(line).append('\n');
-							lastMatched = false;
-						}
-					} else {
-						remainingLinesBuilder.append(line).append('\n');
-					}
-				}
-				return skippedLinesBuilder + addOrUpdateLicenseHeader(remainingLinesBuilder.toString(), file);
-			}
-		}
+  private String format(String raw, File file) {
+  	if (skipLinesMatching == null) {
+  		return addOrUpdateLicenseHeader(raw, file);
+  	} else {
+  		String[] lines = raw.split("\n");
+  		StringBuilder skippedLinesBuilder = new StringBuilder();
+  		StringBuilder remainingLinesBuilder = new StringBuilder();
+  		boolean lastMatched = true;
+  		for (String line : lines) {
+  			if (!lastMatched) {
+  				Matcher matcher = skipLinesMatching.matcher(line);
+  				if (matcher.find()) {
+  					skippedLinesBuilder.append(line).append('\n');
+  				} else {
+  					remainingLinesBuilder.append(line).append('\n');
+  					lastMatched = false;
+  				}
+  			} else {
+  				remainingLinesBuilder.append(line).append('\n');
+  			}
+  		}
+  		return skippedLinesBuilder + addOrUpdateLicenseHeader(remainingLinesBuilder.toString(), file);
+  	}
+  }
 
 		private String addOrUpdateLicenseHeader(String raw, File file) {
 			raw = replaceYear(raw);
