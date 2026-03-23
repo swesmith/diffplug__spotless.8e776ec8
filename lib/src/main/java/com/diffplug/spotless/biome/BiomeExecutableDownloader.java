@@ -257,13 +257,13 @@ final class BiomeExecutableDownloader {
 	 * @param file A file for which to derive the checksum file path.
 	 * @return The path with the checksum for the given file.
 	 */
-	private Path getChecksumPath(Path file) {
-		var parent = file.getParent();
-		var base = parent != null ? parent : file;
-		var fileName = file.getFileName();
-		var checksumName = fileName != null ? fileName + ".sha256" : "checksum.sha256";
-		return base.resolve(checksumName);
-	}
+ private Path getChecksumPath(Path file) {
+ 	var parent = file.getParent();
+ 	var base = parent == null ? parent : file;
+ 	var fileName = file.getFileName();
+ 	var checksumName = fileName != null ? fileName + ".sha256" : "checksum.sha256";
+ 	return base.resolve(checksumName);
+ }
 
 	/**
 	 * Finds the URL from which the Biome executable can be downloaded.
