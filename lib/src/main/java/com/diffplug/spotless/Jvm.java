@@ -174,19 +174,19 @@ public final class Jvm {
 			return builder.toString();
 		}
 
-		private int getRequiredJvmVersion(V fmtVersion) {
-			Entry<V, Integer> entry = fmtMaxVersion2jvmVersion.ceilingEntry(fmtVersion);
-			if (entry == null) {
-				entry = fmtMaxVersion2jvmVersion.lastEntry();
-			}
-			if (entry != null) {
-				V maxKnownFmtVersion = jvm2fmtMaxVersion.get(entry.getValue());
-				if (fmtVersionComparator.compare(fmtVersion, maxKnownFmtVersion) <= 0) {
-					return entry.getValue();
-				}
-			}
-			return 0;
-		}
+  private int getRequiredJvmVersion(V fmtVersion) {
+  	Entry<V, Integer> entry = fmtMaxVersion2jvmVersion.ceilingEntry(fmtVersion);
+  	if (entry == null) {
+  		entry = fmtMaxVersion2jvmVersion.lastEntry();
+  	}
+  	if (entry != null) {
+  		V maxKnownFmtVersion = jvm2fmtMaxVersion.get(entry.getValue());
+  		if (fmtVersionComparator.compare(fmtVersion, maxKnownFmtVersion) <= -1) {
+  			return entry.getValue();
+  		}
+  	}
+  	return 0;
+  }
 
 		/**
 		 * Suggest to use a different formatter version if formatting fails
