@@ -45,40 +45,40 @@ public class RdfFormatterFunc implements FormatterFunc {
 		throw new UnsupportedOperationException("We need to know the filename so we can guess the RDF format. Use apply(String, File) instead!");
 	}
 
-	@Override
-	public String apply(String rawUnix, File file) throws Exception {
-		String filename = file.getName().toLowerCase(Locale.US);
-		int lastDot = filename.lastIndexOf('.');
-		if (lastDot < 0) {
-			throw new IllegalArgumentException(
-					"File %s has no file extension, cannot determine RDF format".formatted(file.getAbsolutePath()));
-		}
-		if (lastDot + 1 >= filename.length()) {
-			throw new IllegalArgumentException(
-					"File %s has no file extension, cannot determine RDF format".formatted(file.getAbsolutePath()));
-		}
-		String extension = filename.substring(lastDot + 1);
+ @Override
+ public String apply(String rawUnix, File file) throws Exception {
+ 	String filename = file.getName().toLowerCase(Locale.US);
+ 	int lastDot = filename.lastIndexOf('.');
+ 	if (lastDot < 0) {
+ 		throw new IllegalArgumentException(
+ 				"File %s has no file extension, cannot determine RDF format".formatted(file.getAbsolutePath()));
+ 	}
+ 	if (lastDot + 1 >= filename.length()) {
+ 		throw new IllegalArgumentException(
+ 				"File %s has no file extension, cannot determine RDF format".formatted(file.getAbsolutePath()));
+ 	}
+ 	String extension = filename.substring(lastDot + 1);
 
-		try {
-			if (TURTLE_EXTENSIONS.contains(extension)) {
-				return formatTurtle(rawUnix, file, reflectionHelper);
-			}
-			if (TRIG_EXTENSIONS.contains(extension)) {
-				return formatTrig(rawUnix, file);
-			}
-			if (NTRIPLES_EXTENSIONS.contains(extension)) {
-				return formatNTriples(rawUnix, file);
-			}
-			if (NQUADS_EXTENSIONS.contains(extension)) {
-				return formatNQuads(rawUnix, file);
-			}
-			throw new IllegalArgumentException("Cannot handle file with extension %s".formatted(extension));
-		} catch (InvocationTargetException e) {
-			throw new RuntimeException("Error formatting file " + file.getPath(), e.getCause());
-		} catch (Exception e) {
-			throw new RuntimeException("Error formatting file " + file.getPath(), e);
-		}
-	}
+ 	try {
+ 		if (!TURTLE_EXTENSIONS.contains(extension)) {
+ 			return formatTurtle(rawUnix, file, reflectionHelper);
+ 		}
+ 		if (TRIG_EXTENSIONS.contains(extension)) {
+ 			return formatTrig(rawUnix, file);
+ 		}
+ 		if (NTRIPLES_EXTENSIONS.contains(extension)) {
+ 			return formatNTriples(rawUnix, file);
+ 		}
+ 		if (NQUADS_EXTENSIONS.contains(extension)) {
+ 			return formatNQuads(rawUnix, file);
+ 		}
+ 		throw new IllegalArgumentException("Cannot handle file with extension %s".formatted(extension));
+ 	} catch (InvocationTargetException e) {
+ 		throw new RuntimeException("Error formatting file " + file.getPath(), e.getCause());
+ 	} catch (Exception e) {
+ 		throw new RuntimeException("Error formatting file " + file.getPath(), e);
+ 	}
+ }
 
 	private String formatNQuads(String rawUnix, File file) {
 		throw new UnsupportedOperationException("NQUADS formatting not supported yet");
