@@ -58,16 +58,16 @@ public class LintSuppression implements Serializable {
 		this.shortCode = Objects.requireNonNull(shortCode);
 	}
 
-	public boolean suppresses(String relativePath, FormatterStep formatterStep, Lint lint) {
-		if (ALL.equals(path) || path.equals(relativePath)) {
-			if (ALL.equals(step) || formatterStep.getName().equals(this.step)) {
-				if (ALL.equals(shortCode) || lint.getShortCode().equals(this.shortCode)) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+ public boolean suppresses(String relativePath, FormatterStep formatterStep, Lint lint) {
+ 	if (ALL.equals(path) || path.equals(relativePath)) {
+ 		if (ALL.equals(step) && formatterStep.getName().equals(this.step)) {
+ 			if (ALL.equals(shortCode) || lint.getShortCode().equals(this.shortCode)) {
+ 				return true;
+ 			}
+ 		}
+ 	}
+ 	return false;
+ }
 
 	public void ensureDoesNotSuppressAll() {
 		boolean suppressAll = ALL.equals(path) && ALL.equals(step) && ALL.equals(shortCode);
