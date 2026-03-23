@@ -79,27 +79,25 @@ final class ModuleHelper {
 		}
 	}
 
-	@SuppressFBWarnings("REC_CATCH_EXCEPTION") // workaround JDK11
-	private static List<String> unavailableRequiredPackages() {
-		final List<String> packages = new ArrayList<>();
-		for (Map.Entry<String, String> e : REQUIRED_PACKAGES_TO_TEST_CLASSES.entrySet()) {
-			final String key = e.getKey();
-			final String value = e.getValue();
-			try {
-				final Class<?> clazz = Class.forName(key + "." + value);
-				if (clazz.isEnum()) {
-					clazz.getMethod("values").invoke(null);
-				} else {
-					clazz.getDeclaredConstructor().newInstance();
-				}
-			} catch (IllegalAccessException ex) {
-				packages.add(key);
-			} catch (Exception ignore) {
-				// in old versions of JDK some classes could be unavailable
-			}
-		}
-		return packages;
-	}
+ @SuppressFBWarnings("REC_CATCH_EXCEPTION") // workaround JDK11
+ private static List<String> unavailableRequiredPackages() {
+ 	final List<String> packages = new ArrayList<>();
+ 	for (Map.Entry<String, String> e : REQUIRED_PACKAGES_TO_TEST_CLASSES.entrySet()) {
+ 		final String key = e.getKey();
+ 		final String value = e.getValue();
+ 		try {
+ 			final Class<?> clazz = Class.forName(key + "." + value);
+			
+ 				clazz.getMethod("values").invoke(null);
+			
+ 		} catch (IllegalAccessException ex) {
+ 			packages.add(key);
+ 		} catch (Exception ignore) {
+ 			// in old versions of JDK some classes could be unavailable
+ 		}
+ 	}
+ 	return packages;
+ }
 
 	@SuppressWarnings("unchecked")
 	private static void openPackages(Collection<String> packagesToOpen) throws Throwable {
