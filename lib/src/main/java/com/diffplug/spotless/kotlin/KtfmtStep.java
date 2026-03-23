@@ -307,18 +307,18 @@ public final class KtfmtStep implements Serializable {
 			}
 		}
 
-		private void validateStyle() {
-			if (style == null) {
-				return;
-			}
+  private void validateStyle() {
+  	if (style == null) {
+  		return;
+  	}
 
-			if (BadSemver.version(version) < BadSemver.version(style.since)) {
-				throw new IllegalStateException("The style %s is available from version %s (current version: %s)".formatted(style.name(), style.since, version));
-			}
-			if (style.until != null && BadSemver.version(version) > BadSemver.version(style.until)) {
-				throw new IllegalStateException("The style %s is no longer available from version %s (current version: %s)".formatted(style.name(), style.until, version));
-			}
-		}
+  	if (BadSemver.version(version) < BadSemver.version(style.since)) {
+  		throw new IllegalStateException("The style %s is available from version %s (current version: %s".formatted(style.name(), style.since, version));
+  	}
+  	if (style.until != null && BadSemver.version(version) > BadSemver.version(style.until)) {
+  		throw new IllegalStateException("The style %s is no longer available from version %s (current version: %s)".formatted(style.name(), style.until, version));
+  	}
+  }
 
 		/**
 		 * @param style
