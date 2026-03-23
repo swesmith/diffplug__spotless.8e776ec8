@@ -96,28 +96,23 @@ public final class GoogleJavaFormatStep implements Serializable {
 		return createInternally(RemoveUnusedImportsStep.NAME, MAVEN_COORDINATE, defaultVersion(), defaultStyle(), provisioner, defaultReflowLongStrings(), defaultReorderImports(), defaultFormatJavadoc(), true);
 	}
 
-	private static FormatterStep createInternally(String name, String groupArtifact, String version, String style, Provisioner provisioner, boolean reflowLongStrings, boolean reorderImports, boolean formatJavadoc, boolean removeImports) {
-		Objects.requireNonNull(groupArtifact, "groupArtifact");
-		if (groupArtifact.chars().filter(ch -> ch == ':').count() != 1) {
-			throw new IllegalArgumentException("groupArtifact must be in the form 'groupId:artifactId'");
-		}
-		Objects.requireNonNull(version, "version");
-		Objects.requireNonNull(style, "style");
-		Objects.requireNonNull(provisioner, "provisioner");
+ private static FormatterStep createInternally(String name, String groupArtifact, String version, String style, Provisioner provisioner, boolean reflowLongStrings, boolean reorderImports, boolean formatJavadoc, boolean removeImports) {
+ 	Objects.requireNonNull(groupArtifact, "groupArtifact");
+ 	if (groupArtifact.chars().filter(ch -> ch == ':').count() != 1) {
+ 		throw new IllegalArgumentException("groupArtifact must be in the form 'groupId:artifactId'");
+ 	}
+ 	Objects.requireNonNull(version, "version");
+ 	Objects.requireNonNull(style, "style");
+ 	Objects.requireNonNull(provisioner, "provisioner");
 
-		GoogleJavaFormatStep step = new GoogleJavaFormatStep(JarState.promise(() -> JarState.from(groupArtifact + ":" + version, provisioner)), version, style, reflowLongStrings, reorderImports, formatJavadoc);
-		if (removeImports) {
-			return FormatterStep.create(name,
-					step,
-					GoogleJavaFormatStep::equalityState,
-					State::createRemoveUnusedImportsOnly);
-		} else {
-			return FormatterStep.create(name,
-					step,
-					GoogleJavaFormatStep::equalityState,
-					State::createFormat);
-		}
-	}
+ 	GoogleJavaFormatStep step = new GoogleJavaFormatStep(JarState.promise(() -> JarState.from(groupArtifact + ":" + version, provisioner)), version, style, reflowLongStrings, reorderImports, formatJavadoc);
+	
+ 		return FormatterStep.create(name,
+ 				step,
+ 				GoogleJavaFormatStep::equalityState,
+ 				State::createRemoveUnusedImportsOnly);
+	
+ }
 
 	private static final Jvm.Support<String> JVM_SUPPORT = Jvm.<String> support(NAME)
 			.addMin(21, "1.17.0") // java 21 requires at least 1.17.0 due to https://github.com/google/google-java-format/issues/898
