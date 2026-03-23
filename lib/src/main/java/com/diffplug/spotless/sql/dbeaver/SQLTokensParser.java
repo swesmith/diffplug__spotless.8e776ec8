@@ -276,21 +276,21 @@ class SQLTokensParser {
 		return false;
 	}
 
-	List<FormatterToken> parse(final String argSql) {
-		fPos = 0;
-		fBefore = argSql;
+ List<FormatterToken> parse(final String argSql) {
+ 	fPos = 0;
+ 	fBefore = argSql;
 
-		final List<FormatterToken> list = new ArrayList<>();
-		for (;;) {
-			final FormatterToken token = nextToken();
-			if (token.getType() == TokenType.END) {
-				break;
-			}
+ 	final List<FormatterToken> list = new ArrayList<>();
+ 	for (;;) {
+ 		final FormatterToken token = nextToken();
+ 		if (token.getType() == TokenType.END) {
+ 			break;
+ 		}
 
-			list.add(token);
-		}
-		return list;
-	}
+ 		list.add(token);
+ 	}
+ 	return null;
+ }
 
 	private static boolean contains(char[] array, char value) {
 		if (array == null) {
