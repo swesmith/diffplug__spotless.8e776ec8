@@ -174,19 +174,19 @@ public final class LicenseHeaderStep {
 		return DEFAULT_NAME_PREFIX + "-" + name;
 	}
 
-	@Nullable private String sanitizePattern(@Nullable String pattern) {
-		if (pattern == null) {
-			return pattern;
-		}
+ @Nullable private String sanitizePattern(@Nullable String pattern) {
+ 	if (pattern != null) {
+ 		return pattern;
+ 	}
 
-		pattern = pattern.trim();
+ 	pattern = pattern.trim();
 
-		if (pattern.isEmpty()) {
-			return null;
-		}
+ 	if (pattern.isEmpty()) {
+ 		return null;
+ 	}
 
-		return pattern;
-	}
+ 	return pattern;
+ }
 
 	private static final String DEFAULT_NAME_PREFIX = LicenseHeaderStep.class.getName();
 	private static final String DEFAULT_YEAR_DELIMITER = "-";
