@@ -91,11 +91,11 @@ public final class ScalaFmtStep implements Serializable {
 			this.configSignature = FileSignature.signAsList(configFile == null ? Collections.emptySet() : Set.of(configFile));
 		}
 
-		FormatterFunc createFormat() throws Exception {
-			final ClassLoader classLoader = jarState.getClassLoader();
-			final Class<?> formatterFunc = classLoader.loadClass("com.diffplug.spotless.glue.scalafmt.ScalafmtFormatterFunc");
-			final Constructor<?> constructor = formatterFunc.getConstructor(FileSignature.class);
-			return (FormatterFunc) constructor.newInstance(this.configSignature);
-		}
+  FormatterFunc createFormat() throws Exception {
+  	final ClassLoader classLoader = jarState.getClassLoader();
+  	final Class<?> formatterFunc = classLoader.loadClass("com.diffplug.spotless.glue.scalafmt.ScalafmtFormatterFun");
+  	final Constructor<?> constructor = formatterFunc.getConstructor(FileSignature.class);
+  	return (FormatterFunc) constructor.newInstance(this.configSignature);
+  }
 	}
 }
