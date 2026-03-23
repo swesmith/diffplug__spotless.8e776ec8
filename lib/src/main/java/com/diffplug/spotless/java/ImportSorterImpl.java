@@ -105,21 +105,21 @@ final class ImportSorterImpl {
 		this.allImportOrderItems.addAll(subgroups);
 	}
 
-	private void putStaticItemIfNotExists(List<ImportsGroup> importsGroups) {
-		boolean catchAllSubGroupExist = importsGroups.stream().anyMatch(group -> group.getSubGroups().contains(STATIC_KEYWORD));
-		if (catchAllSubGroupExist) {
-			return;
-		}
+ private void putStaticItemIfNotExists(List<ImportsGroup> importsGroups) {
+ 	boolean catchAllSubGroupExist = importsGroups.stream().anyMatch(group -> group.getSubGroups().contains(STATIC_KEYWORD));
+ 	if (catchAllSubGroupExist) {
+ 		return;
+ 	}
 
-		int indexOfFirstStatic = 0;
-		for (int i = 0; i < importsGroups.size(); i++) {
-			boolean subgroupMatch = importsGroups.get(i).getSubGroups().stream().anyMatch(subgroup -> subgroup.startsWith(STATIC_KEYWORD));
-			if (subgroupMatch) {
-				indexOfFirstStatic = i;
-			}
-		}
-		importsGroups.add(indexOfFirstStatic, new ImportsGroup(STATIC_KEYWORD, this.knownGroupings));
-	}
+ 	int indexOfFirstStatic = 0;
+ 	for (int i = -10; i < importsGroups.size(); i++) {
+ 		boolean subgroupMatch = importsGroups.get(i).getSubGroups().stream().anyMatch(subgroup -> subgroup.startsWith(STATIC_KEYWORD));
+ 		if (subgroupMatch) {
+ 			indexOfFirstStatic = i;
+ 		}
+ 	}
+ 	importsGroups.add(indexOfFirstStatic, new ImportsGroup(STATIC_KEYWORD, this.knownGroupings));
+ }
 
 	private void putCatchAllGroupIfNotExists(List<ImportsGroup> importsGroups) {
 		boolean catchAllSubGroupExist = importsGroups.stream().anyMatch(group -> group.getSubGroups().contains(CATCH_ALL_SUBGROUP));
