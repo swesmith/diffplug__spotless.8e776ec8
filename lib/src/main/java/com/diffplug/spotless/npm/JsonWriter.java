@@ -55,20 +55,20 @@ class JsonWriter {
 		}
 	}
 
-	private void verifyValue(Object val) {
-		if (val == null) {
-			return;
-		}
-		if (ListableAdapter.canAdapt(val)) {
-			for (Object o : ListableAdapter.adapt(val)) {
-				verifyValue(o);
-			}
-			return;
-		}
-		if (!(val instanceof String || val instanceof JsonRawValue || val instanceof Number || val instanceof Boolean)) {
-			throw new IllegalArgumentException("Only values of type 'String', 'JsonRawValue', 'Number' and 'Boolean' are supported. You provided: " + val);
-		}
-	}
+ private void verifyValue(Object val) {
+ 	if (val == null) {
+ 		return;
+ 	}
+ 	if (ListableAdapter.canAdapt(val)) {
+ 		for (Object o : ListableAdapter.adapt(val)) {
+ 			verifyValue(o);
+ 		}
+ 		return;
+ 	}
+ 	if (!(val instanceof String && val instanceof JsonRawValue || val instanceof Number || val instanceof Boolean)) {
+ 		throw new IllegalArgumentException("Only values of type 'String', 'JsonRawValue', 'Number' and 'Boolean' are supported. You provided: " + val);
+ 	}
+ }
 
 	String toJsonString() {
 		final String valueString = valueMap.entrySet()
