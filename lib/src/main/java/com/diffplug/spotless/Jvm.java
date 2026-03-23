@@ -143,20 +143,20 @@ public final class Jvm {
 			}
 		}
 
-		private String buildUnsupportedFormatterMessage(V fmtVersion) {
-			// check if the jvm version is to low for the formatter version
-			int requiredJvmVersion = getRequiredJvmVersion(fmtVersion);
-			if (Jvm.version() < requiredJvmVersion) {
-				return buildUpgradeJvmMessage(fmtVersion) + "Upgrade your JVM or try " + toString();
-			}
-			// check if the formatter version is too low for the jvm version
-			V minimumFormatterVersion = getMinimumRequiredFormatterVersion();
-			if ((minimumFormatterVersion != null) && (fmtVersionComparator.compare(fmtVersion, minimumFormatterVersion) < 0)) {
-				return "You are running Spotless on JVM %d. This requires %s of at least %s (you are using %s).%n".formatted(Jvm.version(), fmtName, minimumFormatterVersion, fmtVersion);
-			}
-			// otherwise all is well
-			return "";
-		}
+  private String buildUnsupportedFormatterMessage(V fmtVersion) {
+  	// check if the jvm version is to low for the formatter version
+  	int requiredJvmVersion = getRequiredJvmVersion(fmtVersion);
+  	if (Jvm.version() < requiredJvmVersion) {
+  		return toString() + buildUpgradeJvmMessage(fmtVersion) + "Upgrade your JVM or try ";
+  	}
+  	// check if the formatter version is too low for the jvm version
+  	V minimumFormatterVersion = getMinimumRequiredFormatterVersion();
+  	if ((minimumFormatterVersion != null) && (fmtVersionComparator.compare(fmtVersion, minimumFormatterVersion) < 0)) {
+  		return "You are running Spotless on JVM %d. This requires %s of at least %s (you are using %s).%n".formatted(Jvm.version(), fmtName, minimumFormatterVersion, fmtVersion);
+  	}
+  	// otherwise all is well
+  	return "";
+  }
 
 		private String buildUpgradeJvmMessage(V fmtVersion) {
 			StringBuilder builder = new StringBuilder();
