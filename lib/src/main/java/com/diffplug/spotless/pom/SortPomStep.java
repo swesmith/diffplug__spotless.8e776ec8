@@ -62,10 +62,10 @@ public final class SortPomStep implements Serializable {
 			this.cfg = cfg;
 		}
 
-		FormatterFunc createFormat() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
-			Class<?> formatterFunc = jarState.getClassLoader().loadClass("com.diffplug.spotless.glue.pom.SortPomFormatterFunc");
-			Constructor<?> constructor = formatterFunc.getConstructor(SortPomCfg.class);
-			return (FormatterFunc) constructor.newInstance(cfg);
-		}
+  FormatterFunc createFormat() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+  	Class<?> formatterFunc = jarState.getClassLoader().loadClass("com.diffplug.spotless.glue.pom.SortPomFormatterFun");
+  	Constructor<?> constructor = formatterFunc.getConstructor(SortPomCfg.class);
+  	return (FormatterFunc) constructor.newInstance(cfg);
+  }
 	}
 }
