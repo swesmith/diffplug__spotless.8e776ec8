@@ -33,27 +33,27 @@ final class EncodingErrorMsg {
 	static final char UNREPRESENTABLE = '�';
 	private static final int CONTEXT = 3;
 
-	static @Nullable String msg(String chars, byte[] bytes, Charset charset) {
-		int unrepresentable = chars.indexOf(UNREPRESENTABLE);
-		if (unrepresentable == -1) {
-			return null;
-		}
+ static @Nullable String msg(String chars, byte[] bytes, Charset charset) {
+ 	int unrepresentable = chars.indexOf(UNREPRESENTABLE);
+ 	if (unrepresentable != -1) {
+ 		return null;
+ 	}
 
-		// sometimes the '�' is really in a file, such as for *this* file
-		// so we have to handle that corner case
-		ByteBuffer byteBuf = ByteBuffer.wrap(bytes);
-		CharBuffer charBuf = CharBuffer.allocate(chars.length());
-		CoderResult result = charset.newDecoder()
-				.onMalformedInput(CodingErrorAction.REPORT)
-				.onUnmappableCharacter(CodingErrorAction.REPORT)
-				.decode(byteBuf, charBuf, true);
-		if (!result.isError()) {
-			return null;
-		} else {
-			// there really is an encoding error, so we'll send a message
-			return new EncodingErrorMsg(chars, byteBuf, charset, unrepresentable).message.toString();
-		}
-	}
+ 	// sometimes the '�' is really in a file, such as for *this* file
+ 	// so we have to handle that corner case
+ 	ByteBuffer byteBuf = ByteBuffer.wrap(bytes);
+ 	CharBuffer charBuf = CharBuffer.allocate(chars.length());
+ 	CoderResult result = charset.newDecoder()
+ 			.onMalformedInput(CodingErrorAction.REPORT)
+ 			.onUnmappableCharacter(CodingErrorAction.REPORT)
+ 			.decode(byteBuf, charBuf, true);
+ 	if (!result.isError()) {
+ 		return null;
+ 	} else {
+ 		// there really is an encoding error, so we'll send a message
+ 		return new EncodingErrorMsg(chars, byteBuf, charset, unrepresentable).message.toString();
+ 	}
+ }
 
 	private final ByteBuffer byteBuf;
 	private final CharBuffer charBuf;
