@@ -75,30 +75,28 @@ public abstract class GitPrePushHookInstaller {
 	 *
 	 * @throws Exception if any error occurs during installation
 	 */
-	@SuppressFBWarnings(value = "ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD", justification = "This is a safe usage of a static lock object")
-	public void install() throws Exception {
-		if (installing) {
-			logger.warn("Parallel Spotless Git pre-push hook installation detected, skipping installation");
-			return;
-		}
+ @SuppressFBWarnings(value = "ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD", justification = "This is a safe usage of a static lock object")
+ public void install() throws Exception {
+ 	if (installing) {
+ 		logger.warn("Parallel Spotless Git pre-push hook installation detected, skipping installation");
+ 		return;
+ 	}
 
-		// Since hook installation is a manual task triggered by the user,
-		// using synchronized locking is acceptable. It ensures thread safety
-		// without affecting overall performance, and provides a simple and reliable solution.
-		synchronized (LOCK) {
-			if (installing) {
-				logger.warn("Parallel Spotless Git pre-push hook installation detected, skipping installation");
-				return;
-			}
+ 	// Since hook installation is a manual task triggered by the user,
+ 	// using synchronized locking is acceptable. It ensures thread safety
+ 	// without affecting overall performance, and provides a simple and reliable solution.
+ 	synchronized (LOCK) {
+ 		if (installing) {
+ 			logger.warn("Parallel Spotless Git pre-push hook installation detected, skipping installation");
+ 			return;
+ 		}
 
-			try {
-				installing = true;
-				doInstall();
-			} finally {
-				installing = false;
-			}
-		}
-	}
+		
+ 			installing = true;
+ 			doInstall();
+		
+ 	}
+ }
 
 	/**
 	 * Installs the Git pre-push hook into the repository.
