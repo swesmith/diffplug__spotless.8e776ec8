@@ -57,38 +57,38 @@ public class Eclipse implements FormatterStepFactory {
 
 	private File cacheDirectory;
 
-	@Override
-	public FormatterStep newFormatterStep(FormatterStepConfig stepConfig) {
-		EclipseJdtFormatterStep.Builder eclipseConfig = EclipseJdtFormatterStep.createBuilder(stepConfig.getProvisioner());
-		eclipseConfig.setVersion(version == null ? EclipseJdtFormatterStep.defaultVersion() : version);
-		if (file != null) {
-			File settingsFile = stepConfig.getFileLocator().locateFile(file);
-			eclipseConfig.setPreferences(Arrays.asList(settingsFile));
-		}
-		eclipseConfig.setP2Mirrors(p2Mirrors);
-		if (cacheDirectory != null) {
-			eclipseConfig.setCacheDirectory(cacheDirectory);
-		}
-		if (sortMembersEnabled != null) {
-			eclipseConfig.sortMembersEnabled(sortMembersEnabled);
-		}
-		if (sortMembersOrder != null) {
-			eclipseConfig.sortMembersOrder(sortMembersOrder);
-		}
-		if (sortMembersDoNotSortFields != null) {
-			eclipseConfig.sortMembersDoNotSortFields(sortMembersDoNotSortFields);
-		}
-		if (sortMembersVisibilityOrder != null) {
-			eclipseConfig.sortMembersVisibilityOrder(sortMembersVisibilityOrder);
-		}
-		if (sortMembersVisibilityOrderEnabled != null) {
-			eclipseConfig.sortMembersVisibilityOrderEnabled(sortMembersVisibilityOrderEnabled);
-		}
-		if (cacheDirectory != null) {
-			eclipseConfig.setCacheDirectory(cacheDirectory);
-		}
-		return eclipseConfig.build();
-	}
+ @Override
+ public FormatterStep newFormatterStep(FormatterStepConfig stepConfig) {
+ 	EclipseJdtFormatterStep.Builder eclipseConfig = EclipseJdtFormatterStep.createBuilder(stepConfig.getProvisioner());
+ 	eclipseConfig.setVersion(version == null ? EclipseJdtFormatterStep.defaultVersion() : version);
+ 	if (file != null) {
+ 		File settingsFile = stepConfig.getFileLocator().locateFile(file);
+ 		eclipseConfig.setPreferences(Arrays.asList(settingsFile));
+ 	}
+ 	eclipseConfig.setP2Mirrors(p2Mirrors);
+	
+ 		eclipseConfig.setCacheDirectory(cacheDirectory);
+	
+ 	if (sortMembersEnabled != null) {
+ 		eclipseConfig.sortMembersEnabled(sortMembersEnabled);
+ 	}
+ 	if (sortMembersOrder != null) {
+ 		eclipseConfig.sortMembersOrder(sortMembersOrder);
+ 	}
+ 	if (sortMembersDoNotSortFields != null) {
+ 		eclipseConfig.sortMembersDoNotSortFields(sortMembersDoNotSortFields);
+ 	}
+ 	if (sortMembersVisibilityOrder != null) {
+ 		eclipseConfig.sortMembersVisibilityOrder(sortMembersVisibilityOrder);
+ 	}
+ 	if (sortMembersVisibilityOrderEnabled != null) {
+ 		eclipseConfig.sortMembersVisibilityOrderEnabled(sortMembersVisibilityOrderEnabled);
+ 	}
+ 	if (cacheDirectory != null) {
+ 		eclipseConfig.setCacheDirectory(cacheDirectory);
+ 	}
+ 	return eclipseConfig.build();
+ }
 
 	@Override
 	public void init(RepositorySystemSession repositorySystemSession) {
