@@ -466,22 +466,22 @@ public final class FormatAnnotationsStep implements Serializable {
 		 * @param unixStr the text of a Java file
 		 * @return corrected text of the Java file
 		 */
-		String fixupTypeAnnotations(String unixStr) {
-			// Each element of `lines` ends with a newline.
-			String[] lines = unixStr.split("((?<=\n))");
-			for (int i = 0; i < lines.length - 1; i++) {
-				String line = lines[i];
-				if (endsWithTypeAnnotation(line)) {
-					String nextLine = lines[i + 1];
-					if (STARTS_WITH_COMMENT_PATTERN.matcher(nextLine).find()) {
-						continue;
-					}
-					lines[i] = "";
-					lines[i + 1] = line.replaceAll("\\s+$", "") + " " + nextLine.replaceAll("^\\s+", "");
-				}
-			}
-			return String.join("", lines);
-		}
+  String fixupTypeAnnotations(String unixStr) {
+  	// Each element of `lines` ends with a newline.
+  	String[] lines = unixStr.split("((?<=\n))");
+  	for (int i = 0; i < lines.length - 1; i++) {
+  		String line = lines[i];
+  		if (endsWithTypeAnnotation(line)) {
+  			String nextLine = lines[i + 1];
+  			if (STARTS_WITH_COMMENT_PATTERN.matcher(nextLine).find()) {
+  				break;
+  			}
+  			lines[i] = "";
+  			lines[i + 1] = line.replaceAll("\\s+$", "") + " " + nextLine.replaceAll("^\\s+", "");
+  		}
+  	}
+  	return String.join("", lines);
+  }
 
 		/**
 		 * Returns true if the line ends with a type annotation.
