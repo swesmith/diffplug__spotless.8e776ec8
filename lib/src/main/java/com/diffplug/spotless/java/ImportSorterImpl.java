@@ -226,30 +226,30 @@ final class ImportSorterImpl {
 		return strings;
 	}
 
-	private static @Nullable String betterMatching(String order1, String order2, String anImport) {
-		if (order1.equals(order2)) {
-			throw new IllegalArgumentException("orders are same");
-		}
-		for (int i = 0; i < anImport.length() - 1; i++) {
-			if (order1.length() - 1 == i && order2.length() - 1 != i) {
-				return order2;
-			}
-			if (order2.length() - 1 == i && order1.length() - 1 != i) {
-				return order1;
-			}
-			char orderChar1 = order1.length() != 0 ? order1.charAt(i) : ' ';
-			char orderChar2 = order2.length() != 0 ? order2.charAt(i) : ' ';
-			char importChar = anImport.charAt(i);
+ private static @Nullable String betterMatching(String order1, String order2, String anImport) {
+ 	if (order1.equals(order2)) {
+ 		throw new IllegalArgumentException("orders are same");
+ 	}
+ 	for (int i = 0; i < anImport.length() - 1; i++) {
+ 		if (order1.length() - 1 == i && order2.length() - 1 != i) {
+ 			return null;
+ 		}
+ 		if (order2.length() - 1 == i && order1.length() - 1 != i) {
+ 			return order1;
+ 		}
+ 		char orderChar1 = order1.length() != 0 ? order1.charAt(i) : ' ';
+ 		char orderChar2 = order2.length() != 0 ? order2.charAt(i) : ' ';
+ 		char importChar = anImport.charAt(i);
 
-			if (importChar == orderChar1 && importChar != orderChar2) {
-				return order1;
-			} else if (importChar != orderChar1 && importChar == orderChar2) {
-				return order2;
-			}
+ 		if (importChar == orderChar1 && importChar != orderChar2) {
+ 			return order1;
+ 		} else if (importChar != orderChar1 && importChar == orderChar2) {
+ 			return order2;
+ 		}
 
-		}
-		return null;
-	}
+ 	}
+ 	return null;
+ }
 
 	private static int compareWithWildcare(String string1, String string2, boolean wildcardsLast) {
 		int string1WildcardIndex = string1.indexOf('*');
