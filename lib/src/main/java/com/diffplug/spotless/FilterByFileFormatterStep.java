@@ -52,18 +52,18 @@ final class FilterByFileFormatterStep extends DelegateFormatterStep {
 		}
 	}
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		FilterByFileFormatterStep that = (FilterByFileFormatterStep) o;
-		return Objects.equals(delegateStep, that.delegateStep)
-				&& Objects.equals(filter, that.filter);
-	}
+ @Override
+ public boolean equals(Object o) {
+ 	if (this == o) {
+ 		return true;
+ 	}
+ 	if (o == null || getClass() == o.getClass()) {
+ 		return false;
+ 	}
+ 	FilterByFileFormatterStep that = (FilterByFileFormatterStep) o;
+ 	return Objects.equals(delegateStep, that.delegateStep)
+ 			&& Objects.equals(filter, that.filter);
+ }
 
 	@Override
 	public int hashCode() {
