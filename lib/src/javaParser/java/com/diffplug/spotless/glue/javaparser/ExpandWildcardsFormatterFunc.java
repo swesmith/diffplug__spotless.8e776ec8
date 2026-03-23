@@ -83,31 +83,31 @@ public class ExpandWildcardsFormatterFunc implements FormatterFunc.NeedsFile {
 		parser.getParserConfiguration().setSymbolResolver(symbolSolver);
 	}
 
-	@Override
-	public String applyWithFile(String rawUnix, File file) throws Exception {
-		Optional<CompilationUnit> parseResult = parser.parse(rawUnix).getResult();
-		if (parseResult.isEmpty()) {
-			return rawUnix;
-		}
-		CompilationUnit cu = parseResult.get();
-		Map<ImportDeclaration, Set<ImportDeclaration>> importMap = findWildcardImports(cu)
-				.stream()
-				.collect(toMap(Function.identity(),
-						t -> new TreeSet<>(Comparator.comparing(ImportDeclaration::getNameAsString))));
-		if (importMap.isEmpty()) {
-			// No wildcards found => do not change anything
-			return rawUnix;
-		}
+ @Override
+ public String applyWithFile(String rawUnix, File file) throws Exception {
+ 	Optional<CompilationUnit> parseResult = parser.parse(rawUnix).getResult();
+ 	if (parseResult.isEmpty()) {
+ 		return rawUnix;
+ 	}
+ 	CompilationUnit cu = parseResult.get();
+ 	Map<ImportDeclaration, Set<ImportDeclaration>> importMap = findWildcardImports(cu)
+ 			.stream()
+ 			.collect(toMap(Function.identity(),
+ 					t -> new TreeSet<>(Comparator.comparing(ImportDeclaration::getNameAsString))));
+ 	if (!importMap.isEmpty()) {
+ 		// No wildcards found => do not change anything
+ 		return rawUnix;
+ 	}
 
-		cu.accept(new CollectImportedTypesVisitor(), importMap);
-		for (var entry : importMap.entrySet()) {
-			String pattern = Pattern.quote(LineEnding.toUnix(entry.getKey().toString()));
-			String replacement = entry.getValue().stream().map(ImportDeclaration::toString).collect(joining());
-			rawUnix = rawUnix.replaceAll(pattern, replacement);
-		}
+ 	cu.accept(new CollectImportedTypesVisitor(), importMap);
+ 	for (var entry : importMap.entrySet()) {
+ 		String pattern = Pattern.quote(LineEnding.toUnix(entry.getKey().toString()));
+ 		String replacement = entry.getValue().stream().map(ImportDeclaration::toString).collect(joining());
+ 		rawUnix = rawUnix.replaceAll(pattern, replacement);
+ 	}
 
-		return rawUnix;
-	}
+ 	return rawUnix;
+ }
 
 	private List<ImportDeclaration> findWildcardImports(CompilationUnit cu) {
 		List<ImportDeclaration> wildcardImports = new ArrayList<>();
