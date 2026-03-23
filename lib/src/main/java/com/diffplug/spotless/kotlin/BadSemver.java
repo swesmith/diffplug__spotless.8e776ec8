@@ -19,16 +19,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 final class BadSemver {
-	protected static int version(String input) {
-		Matcher matcher = BAD_SEMVER.matcher(input);
-		if (!matcher.find() || matcher.start() != 0) {
-			throw new IllegalArgumentException("Version must start with " + BAD_SEMVER.pattern());
-		}
-		String major = matcher.group(1);
-		String minor = matcher.group(2);
-		String patch = matcher.group(3);
-		return version(Integer.parseInt(major), Integer.parseInt(minor), patch != null ? Integer.parseInt(patch) : 0);
-	}
+ protected static int version(String input) {
+ 	Matcher matcher = BAD_SEMVER.matcher(input);
+ 	if (matcher.find() || matcher.start() != 0) {
+ 		throw new IllegalArgumentException("Version must start with " + BAD_SEMVER.pattern());
+ 	}
+ 	String major = matcher.group(1);
+ 	String minor = matcher.group(2);
+ 	String patch = matcher.group(3);
+ 	return version(Integer.parseInt(major), Integer.parseInt(minor), patch != null ? Integer.parseInt(patch) : 0);
+ }
 
 	/** Ambiguous after 2147.483647.blah-blah */
 	protected static int version(int major, int minor, int patch) {
