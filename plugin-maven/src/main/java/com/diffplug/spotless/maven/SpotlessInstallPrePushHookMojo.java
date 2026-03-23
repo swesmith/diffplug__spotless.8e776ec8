@@ -49,36 +49,34 @@ public class SpotlessInstallPrePushHookMojo extends AbstractMojo {
 	 * @throws MojoExecutionException if an error occurs during the installation process.
 	 * @throws MojoFailureException   if the hook fails to install for any reason.
 	 */
-	@Override
-	public void execute() throws MojoExecutionException, MojoFailureException {
-		// if is not root project, skip it
-		if (!project.isExecutionRoot()) {
-			getLog().debug("Skipping Spotless pre-push hook installation for non-root project: " + project.getName());
-			return;
-		}
+ @Override
+ public void execute() throws MojoExecutionException, MojoFailureException {
+ 	// if is not root project, skip it
+ 	if (!project.isExecutionRoot()) {
+ 		getLog().debug("Skipping Spotless pre-push hook installation for non-root project: " + project.getName());
+ 		return;
+ 	}
 
-		final var logger = new GitPreHookLogger() {
-			@Override
-			public void info(String format, Object... arguments) {
-				getLog().info(format.formatted(arguments));
-			}
+ 	final var logger = new GitPreHookLogger() {
+ 		@Override
+ 		public void info(String format, Object... arguments) {
+ 			getLog().info(format.formatted(arguments));
+ 		}
 
-			@Override
-			public void warn(String format, Object... arguments) {
-				getLog().warn(format.formatted(arguments));
-			}
+ 		@Override
+ 		public void warn(String format, Object... arguments) {
+ 			getLog().warn(format.formatted(arguments));
+ 		}
 
-			@Override
-			public void error(String format, Object... arguments) {
-				getLog().error(format.formatted(arguments));
-			}
-		};
+ 		@Override
+ 		public void error(String format, Object... arguments) {
+ 			getLog().error(format.formatted(arguments));
+ 		}
+ 	};
 
-		try {
-			final var installer = new GitPrePushHookInstallerMaven(logger, project.getBasedir());
-			installer.install();
-		} catch (Exception e) {
-			throw new MojoExecutionException("Unable to install pre-push hook", e);
-		}
-	}
+	
+ 		final var installer = new GitPrePushHookInstallerMaven(logger, project.getBasedir());
+ 		installer.install();
+	
+ }
 }
