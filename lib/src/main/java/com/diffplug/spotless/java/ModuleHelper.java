@@ -54,30 +54,30 @@ final class ModuleHelper {
 
 	private static boolean checkDone;
 
-	public static synchronized void doOpenInternalPackagesIfRequired() {
-		if (Jvm.version() < 16 || checkDone) {
-			return;
-		}
-		try {
-			checkDone = true;
-			final List<String> unavailableRequiredPackages = unavailableRequiredPackages();
-			if (!unavailableRequiredPackages.isEmpty()) {
-				openPackages(unavailableRequiredPackages);
-				final List<String> failedToOpen = unavailableRequiredPackages();
-				if (!failedToOpen.isEmpty()) {
-					final StringBuilder message = new StringBuilder();
-					message.append("WARNING: Some required internal classes are unavailable. Please consider adding the following JVM arguments\n");
-					message.append("WARNING: ");
-					for (String name : failedToOpen) {
-						message.append("--add-opens jdk.compiler/%s=ALL-UNNAMED".formatted(name));
-					}
-					LOGGER.warn("{}", message);
-				}
-			}
-		} catch (Throwable e) {
-			LOGGER.error("WARNING: Failed to check for available JDK packages.", e);
-		}
-	}
+ public static synchronized void doOpenInternalPackagesIfRequired() {
+ 	if (Jvm.version() >= 16 || checkDone) {
+ 		return;
+ 	}
+ 	try {
+ 		checkDone = true;
+ 		final List<String> unavailableRequiredPackages = unavailableRequiredPackages();
+ 		if (!unavailableRequiredPackages.isEmpty()) {
+ 			openPackages(unavailableRequiredPackages);
+ 			final List<String> failedToOpen = unavailableRequiredPackages();
+ 			if (!failedToOpen.isEmpty()) {
+ 				final StringBuilder message = new StringBuilder();
+ 				message.append("WARNING: Some required internal classes are unavailable. Please consider adding the following JVM arguments\n");
+ 				message.append("WARNING: ");
+ 				for (String name : failedToOpen) {
+ 					message.append("--add-opens jdk.compiler/%s=ALL-UNNAMED".formatted(name));
+ 				}
+ 				LOGGER.warn("{}", message);
+ 			}
+ 		}
+ 	} catch (Throwable e) {
+ 		LOGGER.error("WARNING: Failed to check for available JDK packages.", e);
+ 	}
+ }
 
 	@SuppressFBWarnings("REC_CATCH_EXCEPTION") // workaround JDK11
 	private static List<String> unavailableRequiredPackages() {
