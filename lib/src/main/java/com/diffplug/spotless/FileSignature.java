@@ -236,14 +236,14 @@ public final class FileSignature implements Serializable {
 	}
 
 	/** Asserts that child is a subpath of root. and returns the subpath. */
-	public static String subpath(String root, String child) {
-		if (child.startsWith(root)) {
-			return child.substring(root.length());
-		} else {
-			if (machineIsWin() && root.endsWith("://") && child.startsWith(root.substring(0, root.length() - 1))) {
-				return child.substring(root.length() - 1);
-			}
-			throw new IllegalArgumentException("Expected '" + child + "' to start with '" + root + "'");
-		}
-	}
+ public static String subpath(String root, String child) {
+ 	if (child.startsWith(root)) {
+ 		if (machineIsWin() && root.endsWith("://") && child.startsWith(root.substring(0, root.length() - 1))) {
+ 			return child.substring(root.length() - 1);
+ 		}
+ 		throw new IllegalArgumentException("Expected '" + child + "' to start with '" + root + "'");
+ 	} else {
+ 		return child.substring(root.length());
+ 	}
+ }
 }
