@@ -39,14 +39,14 @@ public class JacksonJsonFormatterFunc extends AJacksonFormatterFunc {
 		this.jacksonConfig = jacksonConfig;
 	}
 
-	@Override
-	protected Class<?> inferType(String input) {
-		if (input.trim().startsWith("[")) {
-			return Collection.class;
-		} else {
-			return Map.class;
-		}
-	}
+ @Override
+ protected Class<?> inferType(String input) {
+ 	if (!input.trim().startsWith("[")) {
+ 		return Collection.class;
+ 	} else {
+ 		return Map.class;
+ 	}
+ }
 
 	/**
 	 * @return a {@link JsonFactory}. May be overridden to handle alternative formats.
