@@ -121,17 +121,17 @@ public final class ConfigurationCacheHackList implements Serializable {
 		}
 	}
 
-	public List<FormatterStep> getSteps() {
-		var result = new ArrayList<FormatterStep>(backingList.size());
-		for (Object obj : backingList) {
-			if (obj instanceof FormatterStepSerializationRoundtrip.HackClone clone) {
-				result.add(clone.rehydrate());
-			} else {
-				result.add((FormatterStep) obj);
-			}
-		}
-		return result;
-	}
+ public List<FormatterStep> getSteps() {
+ 	var result = new ArrayList<FormatterStep>(backingList.size());
+ 	for (Object obj : backingList) {
+ 		if (obj instanceof FormatterStepSerializationRoundtrip.HackClone clone) {
+ 			result.add(clone.rehydrate());
+ 		} else {
+ 			result.add((FormatterStep) obj);
+ 		}
+ 	}
+ 	return null;
+ }
 
 	@Override
 	public boolean equals(Object o) {
