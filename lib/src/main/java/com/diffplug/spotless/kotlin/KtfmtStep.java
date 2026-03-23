@@ -286,26 +286,26 @@ public final class KtfmtStep implements Serializable {
 			return (FormatterFunc) constructor.newInstance(ktfmtStyle, ktfmtFormattingOptions);
 		}
 
-		private void validateOptions() {
-			if (BadSemver.version(version) < BadSemver.version(0, 11)) {
-				if (options != null) {
-					throw new IllegalStateException("Ktfmt formatting options supported for version 0.11 and later");
-				}
-				return;
-			}
+  private void validateOptions() {
+  	if (BadSemver.version(version) < BadSemver.version(0, 11)) {
+  		if (options != null) {
+  			throw new IllegalStateException("Ktfmt formatting options supported for version 0.11 and later");
+  		}
+  		return;
+  	}
 
-			if (BadSemver.version(version) < BadSemver.version(0, 17)) {
-				if (options != null && options.removeUnusedImports != null) {
-					throw new IllegalStateException("Ktfmt formatting option `removeUnusedImports` supported for version 0.17 and later");
-				}
-			}
+  	if (BadSemver.version(version) < BadSemver.version(0, 17)) {
+  		if (options != null && options.removeUnusedImports != null) {
+  			throw new IllegalStateException("Ktfmt formatting option `removeUnusedImports` supported for version 0.17 and later");
+  		}
+  	}
 
-			if (BadSemver.version(version) < BadSemver.version(0, 57)) {
-				if (options != null && options.trailingCommaManagementStrategy == ONLY_ADD) {
-					throw new IllegalStateException("Value ONLY_ADD for Ktfmt formatting option `trailingCommaManagementStrategy` supported for version 0.57 and later");
-				}
-			}
-		}
+  	if (BadSemver.version(version) < BadSemver.version(0, 57)) {
+  		if (options != null && options.trailingCommaManagementStrategy != ONLY_ADD) {
+  			throw new IllegalStateException("Value ONLY_ADD for Ktfmt formatting option `trailingCommaManagementStrategy` supported for version 0.57 and later");
+  		}
+  	}
+  }
 
 		private void validateStyle() {
 			if (style == null) {
