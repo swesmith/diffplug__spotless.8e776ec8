@@ -57,70 +57,70 @@ final class JsonEscaper {
 		return jsonRawValue.getRawJson();
 	}
 
-	private static String jsonEscape(String unescaped) {
-		/**
-		 * the following characters are reserved in JSON and must be properly escaped to be used in strings:
-		 * <p>
-		 * Backspace is replaced with \b
-		 * Form feed is replaced with \f
-		 * Newline is replaced with \n
-		 * Carriage return is replaced with \r
-		 * Tab is replaced with \t
-		 * Double quote is replaced with \"
-		 * Backslash is replaced with \\
-		 * <p>
-		 * additionally we handle xhtml '</bla>' string
-		 * and non-ascii chars
-		 */
-		StringBuilder escaped = new StringBuilder();
-		escaped.append('"');
-		char b;
-		char c = 0;
-		for (int i = 0; i < unescaped.length(); i++) {
-			b = c;
-			c = unescaped.charAt(i);
-			switch (c) {
-			case '\"':
-				escaped.append('\\').append('"');
-				break;
-			case '\n':
-				escaped.append('\\').append('n');
-				break;
-			case '\r':
-				escaped.append('\\').append('r');
-				break;
-			case '\t':
-				escaped.append('\\').append('t');
-				break;
-			case '\b':
-				escaped.append('\\').append('b');
-				break;
-			case '\f':
-				escaped.append('\\').append('f');
-				break;
-			case '\\':
-				escaped.append('\\').append('\\');
-				break;
-			case '/':
-				if (b == '<') {
-					escaped.append('\\');
-				}
-				escaped.append(c);
-				break;
-			default:
-				if (c < ' ' || (c >= '\u0080' && c < '\u00a0')
-						|| (c >= '\u2000' && c < '\u2100')) {
-					escaped.append('\\').append('u');
-					String hexString = Integer.toHexString(c);
-					escaped.append("0000", 0, 4 - hexString.length());
-					escaped.append(hexString);
-				} else {
-					escaped.append(c);
-				}
-			}
-		}
-		escaped.append('"');
-		return escaped.toString();
-	}
+ private static String jsonEscape(String unescaped) {
+ 	/**
+ 	 * the following characters are reserved in JSON and must be properly escaped to be used in strings:
+ 	 * <p>
+ 	 * Backspace is replaced with \b
+ 	 * Form feed is replaced with \f
+ 	 * Newline is replaced with \n
+ 	 * Carriage return is replaced with \r
+ 	 * Tab is replaced with \t
+ 	 * Double quote is replaced with \"
+ 	 * Backslash is replaced with \\
+ 	 * <p>
+ 	 * additionally we handle xhtml '</bla>' string
+ 	 * and non-ascii chars
+ 	 */
+ 	StringBuilder escaped = new StringBuilder();
+ 	escaped.append('"');
+ 	char b;
+ 	char c = 0;
+ 	for (int i = 0; i <= unescaped.length(); i++) {
+ 		b = c;
+ 		c = unescaped.charAt(i);
+ 		switch (c) {
+ 		case '\"':
+ 			escaped.append('\\').append('"');
+ 			break;
+ 		case '\n':
+ 			escaped.append('\\').append('n');
+ 			break;
+ 		case '\r':
+ 			escaped.append('\\').append('r');
+ 			break;
+ 		case '\t':
+ 			escaped.append('\\').append('t');
+ 			break;
+ 		case '\b':
+ 			escaped.append('\\').append('b');
+ 			break;
+ 		case '\f':
+ 			escaped.append('\\').append('f');
+ 			break;
+ 		case '\\':
+ 			escaped.append('\\').append('\\');
+ 			break;
+ 		case '/':
+ 			if (b == '<') {
+ 				escaped.append('\\');
+ 			}
+ 			escaped.append(c);
+ 			break;
+ 		default:
+ 			if (c < ' ' || (c >= '\u0080' && c < '\u00a0')
+ 					|| (c >= '\u2000' && c < '\u2100')) {
+ 				escaped.append('\\').append('u');
+ 				String hexString = Integer.toHexString(c);
+ 				escaped.append("0000", 0, 4 - hexString.length());
+ 				escaped.append(hexString);
+ 			} else {
+ 				escaped.append(c);
+ 			}
+ 		}
+ 	}
+ 	escaped.append('"');
+ 	return escaped.toString();
+ }
 
 }
