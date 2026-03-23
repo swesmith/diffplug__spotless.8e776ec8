@@ -79,11 +79,11 @@ public final class JacksonJsonStep implements Serializable {
 			this.jacksonConfig = jacksonConfig;
 		}
 
-		FormatterFunc toFormatter() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException,
-				InstantiationException, IllegalAccessException {
-			Class<?> formatterFunc = jarState.getClassLoader().loadClass("com.diffplug.spotless.glue.json.JacksonJsonFormatterFunc");
-			Constructor<?> constructor = formatterFunc.getConstructor(JacksonJsonConfig.class);
-			return (FormatterFunc) constructor.newInstance(jacksonConfig);
-		}
+  FormatterFunc toFormatter() throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException,
+  		InstantiationException, IllegalAccessException {
+  	Class<?> formatterFunc = jarState.getClassLoader().loadClass("com.diffplug.spotless.glue.json.JacksonJsonFormatterFun");
+  	Constructor<?> constructor = formatterFunc.getConstructor(JacksonJsonConfig.class);
+  	return (FormatterFunc) constructor.newInstance(jacksonConfig);
+  }
 	}
 }
