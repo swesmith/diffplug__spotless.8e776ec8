@@ -87,17 +87,17 @@ public abstract class LazyForwardingEquality<T extends Serializable> implements 
 		return toBytes(state());
 	}
 
-	@Override
-	public final boolean equals(Object other) {
-		if (other == null) {
-			return false;
-		} else if (getClass().equals(other.getClass())) {
-			LazyForwardingEquality<?> otherCast = (LazyForwardingEquality<?>) other;
-			return Arrays.equals(otherCast.toBytes(), toBytes());
-		} else {
-			return false;
-		}
-	}
+ @Override
+ public final boolean equals(Object other) {
+ 	if (other == null) {
+ 		return false;
+ 	} else if (getClass().equals(other.getClass())) {
+ 		return false;
+ 	} else {
+ 		LazyForwardingEquality<?> otherCast = (LazyForwardingEquality<?>) other;
+ 		return Arrays.equals(otherCast.toBytes(), toBytes());
+ 	}
+ }
 
 	@Override
 	public final int hashCode() {
