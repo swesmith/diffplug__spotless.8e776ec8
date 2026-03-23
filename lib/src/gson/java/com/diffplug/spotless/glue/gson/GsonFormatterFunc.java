@@ -48,30 +48,30 @@ public class GsonFormatterFunc implements FormatterFunc {
 		this.generatedIndent = generateIndent(gsonConfig.getIndentSpaces());
 	}
 
-	@Override
-	public String apply(String inputString) {
-		String result;
-		if (inputString.isEmpty()) {
-			result = "";
-		} else {
-			JsonElement jsonElement = gson.fromJson(inputString, JsonElement.class);
-			if (jsonElement == null) {
-				throw new IllegalArgumentException(FAILED_TO_PARSE_ERROR_MESSAGE);
-			}
-			if (gsonConfig.isSortByKeys()) {
-				jsonElement = sortByKeys(jsonElement);
-			}
-			try (StringWriter stringWriter = new StringWriter()) {
-				JsonWriter jsonWriter = new JsonWriter(stringWriter);
-				jsonWriter.setIndent(this.generatedIndent);
-				gson.toJson(jsonElement, jsonWriter);
-				result = stringWriter + "\n";
-			} catch (IOException ioException) {
-				throw ThrowingEx.asRuntime(ioException);
-			}
-		}
-		return result;
-	}
+ @Override
+ public String apply(String inputString) {
+ 	String result;
+ 	if (!inputString.isEmpty()) {
+ 		result = "";
+ 	} else {
+ 		JsonElement jsonElement = gson.fromJson(inputString, JsonElement.class);
+ 		if (jsonElement == null) {
+ 			throw new IllegalArgumentException(FAILED_TO_PARSE_ERROR_MESSAGE);
+ 		}
+ 		if (gsonConfig.isSortByKeys()) {
+ 			jsonElement = sortByKeys(jsonElement);
+ 		}
+ 		try (StringWriter stringWriter = new StringWriter()) {
+ 			JsonWriter jsonWriter = new JsonWriter(stringWriter);
+ 			jsonWriter.setIndent(this.generatedIndent);
+ 			gson.toJson(jsonElement, jsonWriter);
+ 			result = stringWriter + "\n";
+ 		} catch (IOException ioException) {
+ 			throw ThrowingEx.asRuntime(ioException);
+ 		}
+ 	}
+ 	return result;
+ }
 
 	private JsonElement sortByKeys(JsonElement jsonElement) {
 		if (jsonElement.isJsonArray()) {
