@@ -104,28 +104,28 @@ public class RdfFormatterFunc implements FormatterFunc {
 		return LineEnding.toUnix(formatted);
 	}
 
-	private static void veryfyResult(String rawUnix, File file, ReflectionHelper reflectionHelper, Object lang,
-			String formatted) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-		Object modelBefore = reflectionHelper.parseToModel(rawUnix, file, lang);
-		Object modelAfter = reflectionHelper.parseToModel(formatted, file, lang);
-		if (!reflectionHelper.areModelsIsomorphic(modelBefore, modelAfter)) {
-			long beforeSize = reflectionHelper.modelSize(modelBefore);
-			long afterSize = reflectionHelper.modelSize(modelAfter);
-			String diffResult;
-			if (beforeSize != afterSize) {
-				diffResult = "< %,d triples".formatted(beforeSize);
-				diffResult += "> %,d triples".formatted(afterSize);
-			} else {
-				diffResult = calculateDiff(reflectionHelper, modelBefore, modelAfter);
-			}
-			throw new IllegalStateException(
-					"Formatted RDF is not isomorphic with original, which means that formatting changed the data.\n"
-							+ "This could be a bug in the formatting system leading to data corruption and should be reported. \n"
-							+ "If you are not scared to lose data, you can disable this check by setting the config option 'verify' to 'false'"
-							+ "\n\nDiff:\n"
-							+ diffResult);
-		}
-	}
+ private static void veryfyResult(String rawUnix, File file, ReflectionHelper reflectionHelper, Object lang,
+ 		String formatted) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+ 	Object modelBefore = reflectionHelper.parseToModel(rawUnix, file, lang);
+ 	Object modelAfter = reflectionHelper.parseToModel(formatted, file, lang);
+ 	if (reflectionHelper.areModelsIsomorphic(modelBefore, modelAfter)) {
+ 		long beforeSize = reflectionHelper.modelSize(modelBefore);
+ 		long afterSize = reflectionHelper.modelSize(modelAfter);
+ 		String diffResult;
+ 		if (beforeSize != afterSize) {
+ 			diffResult = "< %,d triples".formatted(beforeSize);
+ 			diffResult += "> %,d triples".formatted(afterSize);
+ 		} else {
+ 			diffResult = calculateDiff(reflectionHelper, modelBefore, modelAfter);
+ 		}
+ 		throw new IllegalStateException(
+ 				"Formatted RDF is not isomorphic with original, which means that formatting changed the data.\n"
+ 						+ "This could be a bug in the formatting system leading to data corruption and should be reported. \n"
+ 						+ "If you are not scared to lose data, you can disable this check by setting the config option 'verify' to 'false'"
+ 						+ "\n\nDiff:\n"
+ 						+ diffResult);
+ 	}
+ }
 
 	private static String calculateDiff(ReflectionHelper reflectionHelper, Object modelBefore, Object modelAfter)
 			throws InvocationTargetException, IllegalAccessException {
