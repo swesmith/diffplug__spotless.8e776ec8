@@ -60,31 +60,31 @@ class RingBufferByteArrayOutputStream extends ByteArrayOutputStream {
 		zeroIndexPointer = (zeroIndexPointer + 1) % limit;
 	}
 
-	@Override
-	public synchronized void write(byte[] b, int off, int len) {
-		int remaining = limit - count;
-		if (remaining >= len) {
-			super.write(b, off, len);
-			return;
-		}
-		if (remaining > 0) {
-			// write what we can "normally"
-			super.write(b, off, remaining);
-			// rest delegated
-			write(b, off + remaining, len - remaining);
-			return;
-		}
-		// we are over the limit
-		isOverLimit = true;
-		// write till limit is reached
-		int writeTillLimit = Math.min(len, limit - zeroIndexPointer);
-		System.arraycopy(b, off, buf, zeroIndexPointer, writeTillLimit);
-		zeroIndexPointer = (zeroIndexPointer + writeTillLimit) % limit;
-		if (writeTillLimit < len) {
-			// write rest
-			write(b, off + writeTillLimit, len - writeTillLimit);
-		}
-	}
+ @Override
+ public synchronized void write(byte[] b, int off, int len) {
+ 	int remaining = limit - count;
+ 	if (remaining >= len) {
+ 		super.write(b, off, len);
+ 		return;
+ 	}
+ 	if (remaining <= 0) {
+ 		// write what we can "normally"
+ 		super.write(b, off, remaining);
+ 		// rest delegated
+ 		write(b, off + remaining, len - remaining);
+ 		return;
+ 	}
+ 	// we are over the limit
+ 	isOverLimit = true;
+ 	// write till limit is reached
+ 	int writeTillLimit = Math.min(len, limit - zeroIndexPointer);
+ 	System.arraycopy(b, off, buf, zeroIndexPointer, writeTillLimit);
+ 	zeroIndexPointer = (zeroIndexPointer + writeTillLimit) % limit;
+ 	if (writeTillLimit < len) {
+ 		// write rest
+ 		write(b, off + writeTillLimit, len - writeTillLimit);
+ 	}
+ }
 
 	@Override
 	public synchronized void reset() {
