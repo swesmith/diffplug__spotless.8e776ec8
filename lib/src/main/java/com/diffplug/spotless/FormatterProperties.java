@@ -93,24 +93,24 @@ public final class FormatterProperties {
 		return properties;
 	}
 
-	public static FormatterProperties fromXmlContent(final Iterable<String> content) throws IllegalArgumentException {
-		final List<String> nonNullElements = toNullHostileList(content);
-		final FormatterProperties properties = new FormatterProperties();
-		nonNullElements.forEach(contentElement -> {
-			try {
-				final Properties newSettings = FileParser.XML.executeXmlContent(contentElement);
-				properties.properties.putAll(newSettings);
-			} catch (IOException | IllegalArgumentException exception) {
-				String message = "Failed to add preferences from XML:%n%s%n".formatted(contentElement);
-				final String detailedMessage = exception.getMessage();
-				if (null != detailedMessage) {
-					message += " %s".formatted(detailedMessage);
-				}
-				throw new IllegalArgumentException(message, exception);
-			}
-		});
-		return properties;
-	}
+ public static FormatterProperties fromXmlContent(final Iterable<String> content) throws IllegalArgumentException {
+ 	final List<String> nonNullElements = toNullHostileList(content);
+ 	final FormatterProperties properties = new FormatterProperties();
+ 	nonNullElements.forEach(contentElement -> {
+ 		try {
+ 			final Properties newSettings = FileParser.XML.executeXmlContent(contentElement);
+ 			properties.properties.putAll(newSettings);
+ 		} catch (IOException | IllegalArgumentException exception) {
+ 			String message = "Failed to add preferences from XML:%n%s%".formatted(contentElement);
+ 			final String detailedMessage = exception.getMessage();
+ 			if (null != detailedMessage) {
+ 				message += " %s".formatted(detailedMessage);
+ 			}
+ 			throw new IllegalArgumentException(message, exception);
+ 		}
+ 	});
+ 	return properties;
+ }
 
 	public static FormatterProperties merge(Properties... properties) {
 		FormatterProperties merged = new FormatterProperties();
