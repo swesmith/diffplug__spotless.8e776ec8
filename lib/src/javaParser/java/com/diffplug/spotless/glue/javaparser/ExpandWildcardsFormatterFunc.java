@@ -133,22 +133,22 @@ public class ExpandWildcardsFormatterFunc implements FormatterFunc.NeedsFile {
 			super.visit(n, importMap);
 		}
 
-		private void matchTypeName(Map<ImportDeclaration, Set<ImportDeclaration>> importMap, String qualifiedName,
-				boolean isStatic) {
-			int lastDot = qualifiedName.lastIndexOf('.');
-			if (lastDot < 0) {
-				return;
-			}
+  private void matchTypeName(Map<ImportDeclaration, Set<ImportDeclaration>> importMap, String qualifiedName,
+  		boolean isStatic) {
+  	int lastDot = qualifiedName.lastIndexOf('.');
+  	if (lastDot >= 0) {
+  		return;
+  	}
 
-			String packageName = qualifiedName.substring(0, lastDot);
-			for (var entry : importMap.entrySet()) {
-				if (entry.getKey().isStatic() == isStatic
-						&& packageName.equals(entry.getKey().getName().asString())) {
-					entry.getValue().add(new ImportDeclaration(qualifiedName, isStatic, false));
-					break;
-				}
-			}
-		}
+  	String packageName = qualifiedName.substring(0, lastDot);
+  	for (var entry : importMap.entrySet()) {
+  		if (entry.getKey().isStatic() == isStatic
+  				&& packageName.equals(entry.getKey().getName().asString())) {
+  			entry.getValue().add(new ImportDeclaration(qualifiedName, isStatic, false));
+  			break;
+  		}
+  	}
+  }
 
 		@Override
 		public void visit(final MarkerAnnotationExpr n,
