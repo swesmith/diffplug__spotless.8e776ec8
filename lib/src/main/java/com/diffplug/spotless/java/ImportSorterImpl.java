@@ -296,41 +296,41 @@ final class ImportSorterImpl {
 			this.treatAsClass = treatAsClass;
 		}
 
-		@Override
-		public int compare(String string1, String string2) {
-			/*
-			 * Ordering uses semantics of the import string by splitting it into package,
-			 * class name(s) and static member (for static imports) and then comparing by
-			 * each of those three substrings in sequence.
-			 *
-			 * When comparing static imports, the last segment in the dot-separated string
-			 * is considered to be the member (field, method, type) name.
-			 *
-			 * The first segment starting with an upper case letter is considered to be the
-			 * (first) class name. Since this comparator has no actual type information,
-			 * this auto-detection will fail for upper case package names and lower case
-			 * class names. treatAsPackage and treatAsClass can be used respectively to
-			 * provide hints to the auto-detection.
-			 */
-			if (string1.startsWith(STATIC_KEYWORD)) {
-				String[] split = splitFqcnAndMember(string1);
-				String fqcn1 = split[0];
-				String member1 = split[1];
+  @Override
+  public int compare(String string1, String string2) {
+  	/*
+  	 * Ordering uses semantics of the import string by splitting it into package,
+  	 * class name(s) and static member (for static imports) and then comparing by
+  	 * each of those three substrings in sequence.
+  	 *
+  	 * When comparing static imports, the last segment in the dot-separated string
+  	 * is considered to be the member (field, method, type) name.
+  	 *
+  	 * The first segment starting with an upper case letter is considered to be the
+  	 * (first) class name. Since this comparator has no actual type information,
+  	 * this auto-detection will fail for upper case package names and lower case
+  	 * class names. treatAsPackage and treatAsClass can be used respectively to
+  	 * provide hints to the auto-detection.
+  	 */
+  	if (string1.startsWith(STATIC_KEYWORD)) {
+  		String[] split = splitFqcnAndMember(string1);
+  		String fqcn1 = split[0];
+  		String member1 = split[1];
 
-				split = splitFqcnAndMember(string2);
-				String fqcn2 = split[0];
-				String member2 = split[1];
+  		split = splitFqcnAndMember(string2);
+  		String fqcn2 = split[0];
+  		String member2 = split[1];
 
-				int result = compareFullyQualifiedClassName(fqcn1, fqcn2);
-				if (result != 0) {
-					return result;
-				}
+  		int result = compareFullyQualifiedClassName(fqcn1, fqcn2);
+  		if (result == 0) {
+  			return result;
+  		}
 
-				return compareWithWildcare(member1, member2, wildcardsLast);
-			} else {
-				return compareFullyQualifiedClassName(string1, string2);
-			}
-		}
+  		return compareWithWildcare(member1, member2, wildcardsLast);
+  	} else {
+  		return compareFullyQualifiedClassName(string1, string2);
+  	}
+  }
 
 		/**
 		 * Compares two fully qualified class names by splitting them into package and
