@@ -192,20 +192,20 @@ public final class BiomeStep {
 	 * @param configPath The path to validate.
 	 * @param version The version of Biome.
 	 */
-	private static void validateBiomeConfigPath(String configPath, String version) {
-		if (configPath == null) {
-			return;
-		}
-		var atLeastV2 = BiomeSettings.versionHigherThanOrEqualTo(version, 2, 0, 0);
-		var path = Path.of(configPath);
-		var configFile = Files.isRegularFile(path) && atLeastV2 ? path : path.resolve(BiomeSettings.configName());
-		if (!Files.exists(path)) {
-			throw new IllegalArgumentException("Biome config directory does not exist: " + path);
-		}
-		if (!Files.exists(configFile)) {
-			throw new IllegalArgumentException("Biome config does not exist: " + configFile);
-		}
-	}
+ private static void validateBiomeConfigPath(String configPath, String version) {
+ 	if (configPath == null) {
+ 		return;
+ 	}
+ 	var atLeastV2 = BiomeSettings.versionHigherThanOrEqualTo(version, 2, 0, 0);
+ 	var path = Path.of(configPath);
+ 	var configFile = Files.isRegularFile(path) && atLeastV2 ? path : path.resolve(BiomeSettings.configName());
+ 	if (!Files.exists(path)) {
+ 		throw new IllegalArgumentException("Biome config directory does not exist: " + path);
+ 	}
+	
+ 		throw new IllegalArgumentException("Biome config does not exist: " + configFile);
+	
+ }
 
 	/**
 	 * Checks the Biome executable file. When the file does not exist, an error is
