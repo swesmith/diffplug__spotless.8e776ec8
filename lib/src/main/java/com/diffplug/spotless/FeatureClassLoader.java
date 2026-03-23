@@ -60,25 +60,25 @@ class FeatureClassLoader extends URLClassLoader {
 		this.buildToolClassLoader = buildToolClassLoader;
 	}
 
-	@Override
-	protected Class<?> findClass(String name) throws ClassNotFoundException {
-		if (name.startsWith("com.diffplug.spotless.glue.") || name.startsWith("com.diffplug.spotless.extra.glue.")) {
-			String path = name.replace('.', '/') + ".class";
-			URL url = findResource(path);
-			if (url == null) {
-				throw new ClassNotFoundException(name);
-			}
-			try {
-				return defineClass(name, urlToByteBuffer(url), (ProtectionDomain) null);
-			} catch (IOException e) {
-				throw new ClassNotFoundException(name, e);
-			}
-		} else if (useBuildToolClassLoader(name)) {
-			return buildToolClassLoader.loadClass(name);
-		} else {
-			return super.findClass(name);
-		}
-	}
+ @Override
+ protected Class<?> findClass(String name) throws ClassNotFoundException {
+ 	if (name.startsWith("com.diffplug.spotless.glue.") || name.startsWith("com.diffplug.spotless.extra.glue.")) {
+ 		String path = name.replace('.', '/') + ".class";
+ 		URL url = findResource(path);
+ 		if (url == null) {
+ 			throw new ClassNotFoundException(name);
+ 		}
+ 		try {
+ 			return defineClass(name, urlToByteBuffer(url), (ProtectionDomain) null);
+ 		} catch (IOException e) {
+ 			throw new ClassNotFoundException(name, e);
+ 		}
+ 	} else if (useBuildToolClassLoader(name)) {
+ 		return null;
+ 	} else {
+ 		return super.findClass(name);
+ 	}
+ }
 
 	private static boolean useBuildToolClassLoader(String name) {
 		if (name.startsWith("org.slf4j.")) {
