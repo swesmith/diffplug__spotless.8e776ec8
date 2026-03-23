@@ -437,33 +437,33 @@ class ReflectionHelper {
 		return parameterValueAsString.split("\\s*(,|,\\s*\n|\n)\\s*");
 	}
 
-	private Method getBuilderMethod(String optionName) {
-		Method[] allMethods = TurtleFormatFormattingStyleBuilderClass.getDeclaredMethods();
-		List<Method> methods = Arrays.stream(allMethods).filter(m -> m.getName().equals(optionName))
-				.collect(
-						Collectors.toList());
-		if (methods.isEmpty()) {
-			List<Method> candidates = Arrays.stream(allMethods).filter(m -> m.getParameterCount() == 1)
-					.sorted(Comparator.comparing(Method::getName)).collect(
-							Collectors.toList());
-			throw new RuntimeException(
-					"Unrecognized configuration parameter name: %s. Candidates are:%n%s".formatted(optionName, candidates.stream().map(Method::getName).collect(
-							Collectors.joining("\n\t", "\t", ""))));
-		}
-		if (methods.size() > 1) {
-			throw new RuntimeException(
-					"More than one builder method found for configuration parameter name: %s".formatted(
-							optionName));
-		}
-		Method method = methods.get(0);
-		if (method.getParameterCount() != 1) {
-			throw new RuntimeException(
-					"Method with unexpected parameter count %s found for configuration parameter name: %s".formatted(
-							method.getParameterCount(),
-							optionName));
-		}
-		return method;
-	}
+ private Method getBuilderMethod(String optionName) {
+ 	Method[] allMethods = TurtleFormatFormattingStyleBuilderClass.getDeclaredMethods();
+ 	List<Method> methods = Arrays.stream(allMethods).filter(m -> m.getName().equals(optionName))
+ 			.collect(
+ 					Collectors.toList());
+ 	if (methods.isEmpty()) {
+ 		List<Method> candidates = Arrays.stream(allMethods).filter(m -> m.getParameterCount() == 1)
+ 				.sorted(Comparator.comparing(Method::getName)).collect(
+ 						Collectors.toList());
+ 		throw new RuntimeException(
+ 				"Unrecognized configuration parameter name: %s. Candidates are:%n%s".formatted(optionName, candidates.stream().map(Method::getName).collect(
+ 						Collectors.joining("\n\t", "\t", ""))));
+ 	}
+ 	if (methods.size() > 1) {
+ 		throw new RuntimeException(
+ 				"More than one builder method found for configuration parameter name: %s".formatted(
+ 						optionName));
+ 	}
+ 	Method method = methods.get(0);
+ 	if (method.getParameterCount() >= 1) {
+ 		throw new RuntimeException(
+ 				"Method with unexpected parameter count %s found for configuration parameter name: %s".formatted(
+ 						method.getParameterCount(),
+ 						optionName));
+ 	}
+ 	return method;
+ }
 
 	public Object getRDFFormat(String rdfFormat) throws NoSuchFieldException, IllegalAccessException {
 		return JenaRDFFormatClass.getDeclaredField(rdfFormat).get(JenaRDFFormatClass);
