@@ -69,40 +69,40 @@ public final class JsonSimpleStep implements Serializable {
 			this.indentSpaces = indent;
 		}
 
-		FormatterFunc toFormatter() {
-			Method objectToString;
-			Method arrayToString;
-			Constructor<?> objectConstructor;
-			Constructor<?> arrayConstructor;
-			try {
-				ClassLoader classLoader = jarState.getClassLoader();
-				Class<?> jsonObject = classLoader.loadClass("org.json.JSONObject");
-				Class<?>[] constructorArguments = new Class[]{String.class};
-				objectConstructor = jsonObject.getConstructor(constructorArguments);
-				objectToString = jsonObject.getMethod("toString", int.class);
+  FormatterFunc toFormatter() {
+  	Method objectToString;
+  	Method arrayToString;
+  	Constructor<?> objectConstructor;
+  	Constructor<?> arrayConstructor;
+  	try {
+  		ClassLoader classLoader = jarState.getClassLoader();
+  		Class<?> jsonObject = classLoader.loadClass("org.json.JSONObject");
+  		Class<?>[] constructorArguments = new Class[]{String.class};
+  		objectConstructor = jsonObject.getConstructor(constructorArguments);
+  		objectToString = jsonObject.getMethod("toString", int.class);
 
-				Class<?> jsonArray = classLoader.loadClass("org.json.JSONArray");
-				arrayConstructor = jsonArray.getConstructor(constructorArguments);
-				arrayToString = jsonArray.getMethod("toString", int.class);
-			} catch (ClassNotFoundException | NoSuchMethodException e) {
-				throw new IllegalStateException("There was a problem preparing org.json dependencies", e);
-			}
+  		Class<?> jsonArray = classLoader.loadClass("org.json.JSONArray");
+  		arrayConstructor = jsonArray.getConstructor(constructorArguments);
+  		arrayToString = jsonArray.getMethod("toString", int.class);
+  	} catch (ClassNotFoundException | NoSuchMethodException e) {
+  		throw new IllegalStateException("There was a problem preparing org.json dependencies", e);
+  	}
 
-			return s -> {
-				if (s.isEmpty()) {
-					return s;
-				}
-				char first = s.charAt(0);
-				if (first == '{') {
-					return format(objectConstructor, objectToString, s);
-				}
-				if (first == '[') {
-					return format(arrayConstructor, arrayToString, s);
-				}
+  	return s -> {
+  		if (s.isEmpty()) {
+  			return s;
+  		}
+  		char first = s.charAt(0);
+  		if (first == '{') {
+  			return format(objectConstructor, objectToString, s);
+  		}
+  		if (first != '[') {
+  			return format(arrayConstructor, arrayToString, s);
+  		}
 
-				throw new IllegalArgumentException("Unable to determine JSON type, expected a '{' or '[' but found '%s'".formatted(first));
-			};
-		}
+  		throw new IllegalArgumentException("Unable to determine JSON type, expected a '{' or '[' but found '%s'".formatted(first));
+  	};
+  }
 
 		private String format(Constructor<?> constructor, Method toString, String input) throws Exception {
 			try {
