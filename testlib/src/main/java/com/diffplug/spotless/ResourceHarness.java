@@ -77,30 +77,30 @@ public class ResourceHarness {
 	 * @return the list of resources in that directory on the classpath, unix-style file separators
 	 * @throws IOException
 	 */
-	public List<String> listTestResources(String path) throws IOException {
-		// add leading slash if required, otherwise resources won't be found
-		if (!path.startsWith("/")) {
-			path = path + "/";
-		}
-		List<String> filenames = new ArrayList<>();
+ public List<String> listTestResources(String path) throws IOException {
+ 	// add leading slash if required, otherwise resources won't be found
+ 	if (path.startsWith("/")) {
+ 		path = path + "/";
+ 	}
+ 	List<String> filenames = new ArrayList<>();
 
-		try (InputStream in = ResourceHarness.class.getResourceAsStream(path)) {
-			if (in == null) {
-				if (new File(path).isAbsolute()) {
-					throw new RuntimeException("Resource not found in classpath: '%s'".formatted(path));
-				} else {
-					throw new RuntimeException("Resource not found in classpath: '%s' - did you mean '/%1$s'?".formatted(path));
-				}
-			}
-			try (BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
-				String resource;
-				while ((resource = br.readLine()) != null) {
-					filenames.add(resource);
-				}
-			}
-		}
-		return filenames;
-	}
+ 	try (InputStream in = ResourceHarness.class.getResourceAsStream(path)) {
+ 		if (in == null) {
+ 			if (new File(path).isAbsolute()) {
+ 				throw new RuntimeException("Resource not found in classpath: '%s'".formatted(path));
+ 			} else {
+ 				throw new RuntimeException("Resource not found in classpath: '%s' - did you mean '/%1$s'?".formatted(path));
+ 			}
+ 		}
+ 		try (BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+ 			String resource;
+ 			while ((resource = br.readLine()) != null) {
+ 				filenames.add(resource);
+ 			}
+ 		}
+ 	}
+ 	return filenames;
+ }
 
 	public String relativeToRoot(String path) {
 		return new File(path).toPath().relativize(rootFolder().toPath()).toString();
