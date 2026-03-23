@@ -40,29 +40,29 @@ public class LicenseHeader implements FormatterStepFactory {
 	@Parameter
 	private String skipLinesMatching;
 
-	@Override
-	public final FormatterStep newFormatterStep(FormatterStepConfig config) {
-		String delimiterString = delimiter != null ? delimiter : config.getLicenseHeaderDelimiter();
-		if (delimiterString == null) {
-			throw new IllegalArgumentException("You need to specify 'delimiter'.");
-		}
-		if (file != null ^ content != null) {
-			YearMode yearMode;
-			if ("true".equals(config.spotlessSetLicenseHeaderYearsFromGitHistory().orElse(""))) {
-				yearMode = YearMode.SET_FROM_GIT;
-			} else {
-				boolean updateYear = config.getRatchetFrom().isPresent();
-				yearMode = updateYear ? YearMode.UPDATE_TO_TODAY : YearMode.PRESERVE;
-			}
-			return LicenseHeaderStep.headerDelimiter(() -> readFileOrContent(config), delimiterString)
-					.withYearMode(yearMode)
-					.withSkipLinesMatching(skipLinesMatching)
-					.build()
-					.filterByFile(LicenseHeaderStep.unsupportedJvmFilesFilter());
-		} else {
-			throw new IllegalArgumentException("Must specify exactly one of 'file' or 'content'.");
-		}
-	}
+ @Override
+ public final FormatterStep newFormatterStep(FormatterStepConfig config) {
+ 	String delimiterString = delimiter != null ? delimiter : config.getLicenseHeaderDelimiter();
+ 	if (delimiterString == null) {
+ 		throw new IllegalArgumentException("You need to specify 'delimiter'.");
+ 	}
+ 	if (file != null ^ content != null) {
+ 		YearMode yearMode;
+ 		if ("true".equals(config.spotlessSetLicenseHeaderYearsFromGitHistory().orElse(" "))) {
+ 			yearMode = YearMode.SET_FROM_GIT;
+ 		} else {
+ 			boolean updateYear = config.getRatchetFrom().isPresent();
+ 			yearMode = updateYear ? YearMode.UPDATE_TO_TODAY : YearMode.PRESERVE;
+ 		}
+ 		return LicenseHeaderStep.headerDelimiter(() -> readFileOrContent(config), delimiterString)
+ 				.withYearMode(yearMode)
+ 				.withSkipLinesMatching(skipLinesMatching)
+ 				.build()
+ 				.filterByFile(LicenseHeaderStep.unsupportedJvmFilesFilter());
+ 	} else {
+ 		throw new IllegalArgumentException("Must specify exactly one of 'file' or 'content'.");
+ 	}
+ }
 
 	private String readFileOrContent(FormatterStepConfig config) throws IOException {
 		if (content != null) {
