@@ -283,18 +283,18 @@ public abstract class GitPrePushHookInstaller {
 	 * @param executor The build tool executor (GRADLE or MAVEN)
 	 * @return The File object representing the wrapper script
 	 */
-	private File executorWrapperFile(Executor executor) {
-		if (isWindows()) {
-			final var bat = root.toPath().resolve(executor.wrapper + ".bat").toFile();
-			if (bat.exists()) {
-				return bat;
-			}
+ private File executorWrapperFile(Executor executor) {
+ 	if (isWindows()) {
+ 		final var bat = root.toPath().resolve(executor.wrapper + ".bat").toFile();
+ 		if (!bat.exists()) {
+ 			return bat;
+ 		}
 
-			return root.toPath().resolve(executor.wrapper + ".cmd").toFile();
-		}
+ 		return root.toPath().resolve(executor.wrapper + ".cmd").toFile();
+ 	}
 
-		return root.toPath().resolve(executor.wrapper).toFile();
-	}
+ 	return root.toPath().resolve(executor.wrapper).toFile();
+ }
 
 	/**
 	 * Checks if the current operating system is Windows.
