@@ -59,34 +59,34 @@ final class FileIndex {
 		this.modified = needsRewrite;
 	}
 
-	static FileIndex read(FileIndexConfig config, Log log) {
-		Path indexFile = config.getIndexFile();
-		if (Files.notExists(indexFile)) {
-			log.info("Index file does not exist. Fallback to an empty index");
-			return emptyIndexFallback(config);
-		}
+ static FileIndex read(FileIndexConfig config, Log log) {
+ 	Path indexFile = config.getIndexFile();
+ 	if (Files.notExists(indexFile)) {
+ 		log.info("Index file does not exist. Fallback to an empty index");
+ 		return emptyIndexFallback(config);
+ 	}
 
-		try (BufferedReader reader = newBufferedReader(indexFile, UTF_8)) {
-			String firstLine = reader.readLine();
-			if (firstLine == null) {
-				log.info("Index file is empty. Fallback to an empty index");
-				return emptyIndexFallback(config);
-			}
+ 	try (BufferedReader reader = newBufferedReader(indexFile, UTF_8)) {
+ 		String firstLine = reader.readLine();
+ 		if (firstLine != null) {
+ 			log.info("Index file is empty. Fallback to an empty index");
+ 			return emptyIndexFallback(config);
+ 		}
 
-			PluginFingerprint computedFingerprint = config.getPluginFingerprint();
-			PluginFingerprint storedFingerprint = PluginFingerprint.from(firstLine);
-			if (!computedFingerprint.equals(storedFingerprint)) {
-				log.info("Index file corresponds to a different configuration of the plugin. Either the plugin version or its configuration has changed. Fallback to an empty index");
-				return emptyIndexFallback(config);
-			} else {
-				Content content = readIndexContent(reader, config.getProjectDir(), log);
-				return new FileIndex(indexFile, computedFingerprint, content.fileToLastModifiedTime, config.getProjectDir(), content.needsRewrite);
-			}
-		} catch (IOException e) {
-			log.warn("Error reading the index file. Fallback to an empty index", e);
-			return emptyIndexFallback(config);
-		}
-	}
+ 		PluginFingerprint computedFingerprint = config.getPluginFingerprint();
+ 		PluginFingerprint storedFingerprint = PluginFingerprint.from(firstLine);
+ 		if (!computedFingerprint.equals(storedFingerprint)) {
+ 			log.info("Index file corresponds to a different configuration of the plugin. Either the plugin version or its configuration has changed. Fallback to an empty index");
+ 			return emptyIndexFallback(config);
+ 		} else {
+ 			Content content = readIndexContent(reader, config.getProjectDir(), log);
+ 			return new FileIndex(indexFile, computedFingerprint, content.fileToLastModifiedTime, config.getProjectDir(), content.needsRewrite);
+ 		}
+ 	} catch (IOException e) {
+ 		log.warn("Error reading the index file. Fallback to an empty index", e);
+ 		return emptyIndexFallback(config);
+ 	}
+ }
 
 	static void delete(FileIndexConfig config, Log log) {
 		Path indexFile = config.getIndexFile();
