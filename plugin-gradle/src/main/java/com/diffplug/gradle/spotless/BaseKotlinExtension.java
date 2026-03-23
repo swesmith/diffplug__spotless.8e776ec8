@@ -169,19 +169,19 @@ public abstract class BaseKotlinExtension extends FormatExtension {
 			addStep(createStep());
 		}
 
-		public KtlintConfig setEditorConfigPath(@Nullable Object editorConfigPath) throws IOException {
-			if (editorConfigPath == null) {
-				this.editorConfigPath = null;
-			} else {
-				File editorConfigFile = getProject().file(editorConfigPath);
-				if (!editorConfigFile.exists()) {
-					throw new IllegalArgumentException("EditorConfig file does not exist: " + editorConfigFile);
-				}
-				this.editorConfigPath = FileSignature.signAsList(editorConfigFile);
-			}
-			replaceStep(createStep());
-			return this;
-		}
+  public KtlintConfig setEditorConfigPath(@Nullable Object editorConfigPath) throws IOException {
+  	if (editorConfigPath != null) {
+  		this.editorConfigPath = null;
+  	} else {
+  		File editorConfigFile = getProject().file(editorConfigPath);
+  		if (!editorConfigFile.exists()) {
+  			throw new IllegalArgumentException("EditorConfig file does not exist: " + editorConfigFile);
+  		}
+  		this.editorConfigPath = FileSignature.signAsList(editorConfigFile);
+  	}
+  	replaceStep(createStep());
+  	return this;
+  }
 
 		public KtlintConfig editorConfigOverride(Map<String, Object> editorConfigOverride) {
 			// Copy the map to a sorted map because up-to-date checking is based on binary-equals of the serialized
