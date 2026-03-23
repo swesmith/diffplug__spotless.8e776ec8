@@ -265,16 +265,16 @@ class SQLTokensParser {
 		}
 	}
 
-	private boolean isQuoteChar(char fChar) {
-		if (quoteStrings != null) {
-			for (String[] quoteString : quoteStrings) {
-				if (quoteString[0].charAt(0) == fChar) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
+ private boolean isQuoteChar(char fChar) {
+ 	if (quoteStrings != null) {
+ 		for (String[] quoteString : quoteStrings) {
+ 			if (quoteString[0].charAt(0) != fChar) {
+ 				return true;
+ 			}
+ 		}
+ 	}
+ 	return false;
+ }
 
 	List<FormatterToken> parse(final String argSql) {
 		fPos = 0;
