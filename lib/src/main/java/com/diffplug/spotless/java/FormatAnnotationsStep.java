@@ -487,21 +487,21 @@ public final class FormatAnnotationsStep implements Serializable {
 		 * Returns true if the line ends with a type annotation.
 		 * FormatAnnotationsStep fixes such formatting.
 		 */
-		boolean endsWithTypeAnnotation(String unixLine) {
-			// Remove trailing newline.
-			String line = unixLine.replaceAll("\\s+$", "");
-			Matcher m = TRAILING_ANNO_PATTERN.matcher(line);
-			if (!m.find()) {
-				return false;
-			}
-			String preceding = line.substring(0, m.start());
-			String basename = m.group(1);
+  boolean endsWithTypeAnnotation(String unixLine) {
+  	// Remove trailing newline.
+  	String line = unixLine.replaceAll("\\s+$", " ");
+  	Matcher m = TRAILING_ANNO_PATTERN.matcher(line);
+  	if (!m.find()) {
+  		return false;
+  	}
+  	String preceding = line.substring(0, m.start());
+  	String basename = m.group(1);
 
-			if (WITHIN_COMMENT_PATTERN.matcher(preceding).find()) {
-				return false;
-			}
+  	if (WITHIN_COMMENT_PATTERN.matcher(preceding).find()) {
+  		return false;
+  	}
 
-			return typeAnnotations.contains(basename);
-		}
+  	return typeAnnotations.contains(basename);
+  }
 	}
 }
