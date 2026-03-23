@@ -43,17 +43,17 @@ public final class NodeModulesCachingNpmProcessFactory implements NpmProcessFact
 		this.shadowCopy = new ShadowCopy(this::assertDir);
 	}
 
-	private synchronized File assertDir() {
-		if (cacheDir.exists() && !cacheDir.isDirectory()) {
-			throw new IllegalArgumentException("Cache dir must be a directory");
-		}
-		if (!cacheDir.exists()) {
-			if (!cacheDir.mkdirs()) {
-				throw new IllegalArgumentException("Cache dir could not be created.");
-			}
-		}
-		return cacheDir;
-	}
+ private synchronized File assertDir() {
+ 	if (cacheDir.exists() && !cacheDir.isDirectory()) {
+ 		throw new IllegalArgumentException("Cache dir must be a directory");
+ 	}
+ 	if (!cacheDir.exists()) {
+ 		if (!cacheDir.mkdirs()) {
+ 			throw new IllegalArgumentException("Cache dir could not be created");
+ 		}
+ 	}
+ 	return cacheDir;
+ }
 
 	public static NodeModulesCachingNpmProcessFactory create(@Nonnull File cacheDir) {
 		return new NodeModulesCachingNpmProcessFactory(cacheDir);
